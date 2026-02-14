@@ -19,6 +19,3 @@
 *.run.xml
 *.bcf
 *-blx.bib
-
-## Output (rebuild from source)
-*.pdf
