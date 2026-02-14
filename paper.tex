@@ -79,7 +79,7 @@ with Inter-Universal Dimensional Coupling}
 \vspace{2cm}
 
 \begin{abstract}
-\noindent We present a cosmological framework---the \textit{Antiparallel Cyclic Model} (ACM)---in which the observable universe is one member of a CPT-conjugate pair of universes coupled through an inter-universal bulk dimension $\dimU$. Rather than arising from a singular, spontaneous creation event, the Big Bang is reinterpreted as one transition in an infinite sequence of contractions and expansions, during which energy oscillates between the two antiparallel domains through a shared origin in the extended dimensional manifold $\calM = \{x, y, z, \xi_n, \dimU, \bar{\xi}_n, \bar{z}, \bar{y}, \bar{x}\}$. Each cycle is characterized by a \textit{spatial halt} at maximum expansion, a contraction phase generating \textit{spatial ripples}, and a bounce through the origin that transfers cosmological energy to the conjugate domain. We demonstrate that this model is consistent with and extends several established frameworks in modern theoretical physics: the Ekpyrotic/Cyclic model of Steinhardt and Turok, the CPT-symmetric universe of Boyle and Turok, the Big Bounce mechanism of Loop Quantum Cosmology, and Penrose's Conformal Cyclic Cosmology. We develop the mathematical formalism governing the bounce dynamics, derive the modified Friedmann equations incorporating the bulk coupling, identify the role of dark matter self-interactions in seeding the primordial ``spark,'' and propose observational signatures---including specific predictions for the CMB $B$-mode polarization, stochastic gravitational wave background, and anomalous CMB temperature correlations---that could distinguish the ACM from standard $\Lambda$CDM cosmology.
+\noindent We present the \textit{Antiparallel Cyclic Model} (ACM), in which the observable universe $\calU$ and a CPT-conjugate partner $\calA$ are coupled through a bulk dimension $\dimU$, with the Big Bang reinterpreted as one bounce in an infinite cyclic sequence. The model is axiomatized on a $(4+1)$-dimensional $\mathbb{Z}_2$-symmetric bulk and built from the Gauss--Codazzi decomposition, Israel junction conditions, and Loop Quantum Cosmology. We prove four central results: singularity avoidance via the LQC bounce, ekpyrotic smoothing of anisotropies during contraction, the attractor property of the ekpyrotic scaling solution, and monotonic entropy growth across cycles. A distinctive prediction---an oscillatory modulation of the primordial power spectrum derived from the Mukhanov--Sasaki equation with warp-factor corrections---provides a falsifiable signature absent in $\Lambda$CDM, inflation, and previous cyclic models.
 \end{abstract}
 
 \vspace{1cm}
@@ -97,13 +97,9 @@ with Inter-Universal Dimensional Coupling}
 \section{Introduction}
 \label{sec:introduction}
 
-The origin of the universe remains one of the most profound questions in physics. The standard cosmological model---$\Lambda$CDM---successfully describes the evolution of the universe from approximately $10^{-32}$ seconds after the Big Bang to the present epoch, supported by precision measurements of the cosmic microwave background (CMB) \citep{Planck2018}, the accelerating expansion driven by dark energy, and the hierarchical formation of large-scale structure seeded by dark matter. Yet $\Lambda$CDM is silent on the fundamental question: \textit{what caused the Big Bang itself?}
+The standard cosmological model $\Lambda$CDM successfully describes cosmic evolution from $\sim 10^{-32}$\,s after the Big Bang to the present \citep{Planck2018}, yet remains silent on the origin of the Big Bang itself. Existing proposals---cosmic inflation \citep{HartleHawking1983}, quantum tunneling from nothing \citep{Vilenkin1982}---require spontaneous creation of spacetime from a pre-existing quantum-mechanical framework. This paper develops an alternative.
 
-The prevailing paradigm invokes cosmic inflation \citep{HartleHawking1983} or quantum tunneling from nothing \citep{Vilenkin1982} to address this question, but both approaches ultimately require some form of \textit{spontaneous creation}---the emergence of spacetime, energy, and physical law from a state of non-existence. Stephen Hawking famously argued that ``spontaneous creation is the reason there is something rather than nothing, why the universe exists, why we exist.'' While mathematically elegant, this position faces a deep conceptual difficulty: spontaneous creation has never been observed at any other scale in physics. Every physical process we observe involves the transformation of pre-existing energy and matter, governed by conservation laws. Why should the universe itself be the sole exception?
-
-This paper proposes that it is not.
-
-We present the \textit{Antiparallel Cyclic Model} (ACM), a cosmological framework in which the Big Bang is not a moment of creation \textit{ex nihilo}, but rather one event in an infinite sequence of cyclic transitions between two CPT-conjugate cosmic domains. The model posits:
+We present the \textit{Antiparallel Cyclic Model} (ACM), in which the Big Bang is one event in an infinite sequence of cyclic transitions between two CPT-conjugate domains. The model posits:
 
 \begin{enumerate}[label=(\roman*)]
     \item The observable universe $\calU$ is coupled to an \textit{antiparallel} universe $\calA$ possessing reflected spatial dimensions, connected through a bulk dimension $\dimU$.
@@ -112,16 +108,7 @@ We present the \textit{Antiparallel Cyclic Model} (ACM), a cosmological framewor
     \item The initial energy that seeds each cycle arises not from nothing, but from dark matter self-interactions at the origin---a ``spark'' mechanism that we formalize using the physics of self-interacting dark matter (SIDM).
 \end{enumerate}
 
-This framework was first conceived by the author in 2015 as a qualitative model and is here developed with full mathematical rigor, grounded in established physics. We demonstrate that the ACM naturally incorporates and extends several major threads of modern theoretical cosmology:
-
-\begin{itemize}
-    \item \textbf{The Ekpyrotic/Cyclic Model} \citep{Khoury2001, SteinhardtTurok2002Science}: Our bulk dimension $\dimU$ maps onto the inter-brane separation in the Steinhardt--Turok framework, and the bounce through the origin corresponds to brane collision.
-    \item \textbf{The CPT-Symmetric Universe} \citep{BoyleTurok2018}: Our antiparallel universe $\calA$ with reflected dimensions is the CPT conjugate of $\calU$, consistent with Boyle and Turok's proposal that the universe is paired with its CPT mirror image.
-    \item \textbf{Loop Quantum Cosmology} \citep{Bojowald2001, Ashtekar2006}: The bounce mechanism through the origin is realized concretely by the quantum geometry of LQC, which replaces the classical singularity with a ``Big Bounce'' at Planck density.
-    \item \textbf{Conformal Cyclic Cosmology} \citep{Penrose2010}: The asymptotic far future of each cycle, in which all massive particles have decayed and the universe becomes conformally flat, provides the conformal rescaling bridge to the next aeon.
-\end{itemize}
-
-The remainder of this paper is organized as follows. Section~\ref{sec:notation} establishes notation and conventions. Section~\ref{sec:against_spontaneous} presents the physical and logical arguments against spontaneous creation. Section~\ref{sec:antiparallel_framework} develops the geometric and topological structure of the antiparallel dual-domain model and states the five axioms of the ACM. Section~\ref{sec:dimension_u} formalizes the inter-universal dimension $\dimU$ within the framework of brane cosmology. Section~\ref{sec:mathematical_framework} derives the governing equations---including the modified Friedmann equations, bounce dynamics, and scale factor evolution---and proves the central theorems (singularity avoidance, ekpyrotic smoothing, Weyl curvature reset, and the attractor property of the cyclic solution). Section~\ref{sec:dark_matter_spark} develops the dark matter spark mechanism. Section~\ref{sec:spatial_dynamics} analyzes the spatial halt, contraction, and ripple formation, deriving the oscillatory power spectrum from the Mukhanov--Sasaki equation. Section~\ref{sec:cycle_growth} proves the cycle growth theorem. Section~\ref{sec:observational} proposes observational tests. Section~\ref{sec:criticisms} addresses known criticisms. Section~\ref{sec:conclusion} concludes.
+The ACM incorporates and extends several established frameworks: the Ekpyrotic/Cyclic model \citep{Khoury2001, SteinhardtTurok2002Science}, the CPT-symmetric universe \citep{BoyleTurok2018}, Loop Quantum Cosmology \citep{Bojowald2001, Ashtekar2006}, and Conformal Cyclic Cosmology \citep{Penrose2010}. The core ideas were first conceived by the author in 2015; this paper develops them with full mathematical rigor.
 
 
 % ============================================================
@@ -158,34 +145,22 @@ with the Ricci tensor $R_{AB} = R^C{}_{ACB}$ (contraction on the first and third
 % ============================================================
 % 2. AGAINST SPONTANEOUS CREATION
 % ============================================================
-\section{The Case Against Spontaneous Universal Creation}
+\section{The Case Against Spontaneous Creation}
 \label{sec:against_spontaneous}
 
-\subsection{Historical Context}
-
-The question of whether something can arise from nothing has occupied natural philosophy since antiquity. The principle \textit{ex nihilo nihil fit}---``from nothing, nothing comes''---was articulated by Parmenides in the 5th century BCE and remained a cornerstone of Western scientific thought through the development of conservation laws in the 18th and 19th centuries.
-
-In modern physics, the conservation of energy-momentum is guaranteed by Noether's theorem for any system with time-translation symmetry. In general relativity, the situation is more subtle: the total energy of a closed universe may be precisely zero, as the negative gravitational potential energy exactly cancels the positive matter-radiation energy. This observation led \citet{Vilenkin1982} and others to argue that the universe could indeed have arisen from ``nothing''---a state with no classical spacetime---via quantum tunneling.
-
-\subsection{The Problem with Quantum Tunneling from Nothing}
-
-The Vilenkin tunneling proposal and the Hartle--Hawking no-boundary proposal \citep{HartleHawking1983} both provide mathematically consistent descriptions of how a universe could begin. However, they face several difficulties:
+The Vilenkin tunneling proposal \citep{Vilenkin1982} and the Hartle--Hawking no-boundary proposal \citep{HartleHawking1983} provide mathematically consistent descriptions of how a universe could begin from ``nothing.'' However, they face difficulties that motivate the cyclic alternative:
 
 \begin{enumerate}[label=(\alph*)]
-    \item \textbf{The pre-geometric problem.} Both proposals require a pre-existing framework of quantum mechanics and quantum field theory---Hilbert spaces, path integrals, the Wheeler--DeWitt equation---to function. These are not ``nothing''; they constitute a rich mathematical structure that must be posited \textit{a priori}.
+    \item \textbf{Pre-geometric problem.} Both require a pre-existing quantum-mechanical framework (Hilbert spaces, path integrals, the Wheeler--DeWitt equation). This is not ``nothing.''
 
-    \item \textbf{The measure problem.} In the tunneling proposal, the probability of nucleation depends on the initial cosmological constant $\Lambda$, with $P \propto \exp(3\pi/G\Lambda)$. This leads to a preference for large $\Lambda$, in tension with the observed small value $\Lambda \sim 10^{-122}\,\Mpl^4$ \citep{SteinhardtTurok2006}.
+    \item \textbf{Measure problem.} The tunneling probability $P \propto \exp(3\pi/G\Lambda)$ favors large $\Lambda$, in tension with $\Lambda \sim 10^{-122}\,\Mpl^4$ \citep{SteinhardtTurok2006}.
 
-    \item \textbf{The uniqueness problem.} If tunneling from nothing is possible, it should be generic. This leads to the prediction of a vast ``landscape'' of possible universes with different physical constants---the multiverse. While not falsified, this prediction is unfalsifiable by construction, placing it outside the domain of empirical science.
+    \item \textbf{Unfalsifiable multiverse.} Generic tunneling predicts a landscape of universes with different constants---unfalsifiable by construction.
 
-    \item \textbf{Energy scale mismatch.} The energy content of the observable universe---approximately $10^{70}$ kg in mass-energy equivalence---is enormous. Even if the \textit{net} energy is zero, the \textit{gross} energy that must be created and organized into matter, radiation, and dark energy during the Big Bang is staggering. A mechanism that accumulates this energy over many prior cycles is physically more natural than one that produces it instantaneously from nothing.
+    \item \textbf{Energy scale.} The gross energy of the observable universe ($\sim 10^{70}$\,kg) must be created instantaneously, rather than accumulated over prior cycles.
 \end{enumerate}
 
-\subsection{Cyclic Models as an Alternative}
-
-The ACM eliminates the need for creation from nothing by positing an infinite causal chain of energy transfer events. This is analogous to how biological evolution eliminated the need for spontaneous generation of organisms: just as every living organism descends from a prior one through a continuous chain of reproduction, every Big Bang in the ACM descends from a prior cosmological cycle through a continuous chain of energy transfer.
-
-The objection that an infinite regress is itself problematic---``what started the chain?''---is addressed by noting that an infinite causal sequence requires no first cause, just as the set of negative integers requires no smallest element. The assumption that every causal chain must have a beginning is an artifact of finite intuition, not a logical necessity.
+The ACM eliminates creation \textit{ex nihilo} by positing an infinite causal chain: every Big Bang descends from a prior cycle. An infinite regress requires no first cause, just as $\mathbb{Z}^-$ requires no smallest element.
 
 
 % ============================================================
@@ -206,9 +181,9 @@ where $\calU$ is the observable universe, $\calA$ is the antiparallel universe, 
 \label{eq:coordinates}
 \{x^A\}_{\calM} = \{x^0, x^1, x^2, x^3, \xi^1, \ldots, \xi^n, \dimU, \bar{\xi}^n, \ldots, \bar{\xi}^1, \bar{x}^3, \bar{x}^2, \bar{x}^1\}
 \end{equation}
-where capital Latin indices $A, B, C, \ldots$ run over all dimensions of $\calM$, Greek indices $\mu, \nu, \ldots$ run over the $(3+1)$ observable dimensions of each brane, and $\dimU$ denotes the inter-universal coordinate.
+where $\dimU$ denotes the inter-universal coordinate (index conventions as in Section~\ref{sec:notation}).
 
-The manifold $\calM$ carries a $(D+1)$-dimensional metric tensor $g_{AB}$ satisfying the bulk Einstein field equations:
+The metric $g_{AB}$ on $\calM$ satisfies the bulk Einstein field equations:
 \begin{equation}
 \label{eq:bulk_einstein}
 G_{AB} + \Lambda_{\text{bulk}}\,g_{AB} = \kappa_{D+1}^2\,T_{AB}
@@ -231,20 +206,16 @@ x^i \mapsto -x^i,\; \xi^j \mapsto -\xi^j & \text{(parity P)} \\
 \text{all charges} \mapsto \text{conjugate charges} & \text{(charge conjugation C)}
 \end{cases}
 \end{equation}
-so that the ``anti-dimensions'' of $\calA$ are the parity-reflected images of those in $\calU$---the rigorous formalization of ``dimensions that are opposite from ours.'' The CPT theorem of quantum field theory guarantees that any Lorentz-invariant local QFT is invariant under this combined operation.
-
-This identification, formalized by \citet{BoyleTurok2018}, has three immediate physical consequences:
+Following \citet{BoyleTurok2018}, this CPT identification has three immediate consequences:
 \begin{enumerate}[label=(\roman*)]
     \item Matter dominates in $\calU$; antimatter dominates in $\calA$ (the baryon asymmetry is a boundary effect).
     \item A right-handed (sterile) neutrino is rendered stable by a $\mathbb{Z}_2$ subgroup of the CPT symmetry, providing a dark matter candidate.
     \item The strong CP problem is resolved without requiring an axion.
 \end{enumerate}
 
-The isometry condition Eq.~\eqref{eq:CPT_isometry} constrains the metric at the origin: the induced metric on $\calO$ must be $\Theta$-invariant, and the extrinsic curvature must transform appropriately (see Section~\ref{sec:junction}).
-
 \subsection{The Origin as a Fixed-Point Hypersurface}
 
-The origin $\calO$ is defined as the fixed-point locus of $\Theta$:
+The origin $\calO$ is the fixed-point locus of $\Theta$:
 \begin{equation}
 \label{eq:origin}
 \calO = \{p \in \calM \mid \Theta(p) = p\}
@@ -254,7 +225,7 @@ This is a codimension-1 hypersurface at $\dimU = 0$. The unit normal to $\calO$ 
 \label{eq:normal}
 n_A = \frac{\partial_A \dimU}{\sqrt{g^{BC}\,\partial_B\dimU\;\partial_C\dimU}}
 \end{equation}
-and the \textbf{induced metric} (first fundamental form) on $\calO$ is obtained by projecting $g_{AB}$ along directions tangent to $\calO$:
+and the induced metric on $\calO$ is:
 \begin{equation}
 \label{eq:induced_metric}
 h_{\mu\nu} = g_{AB}\,e^A{}_\mu\,e^B{}_\nu = g_{\mu\nu} - n_\mu\,n_\nu
@@ -293,12 +264,7 @@ Energy-momentum is continuously transferred through $\calO$ at each bounce: the 
 
 \begin{definition}[Antiparallel Pair]
 \label{def:antiparallel}
-A pair of cosmological domains $(\calU, \calA)$ is \textit{antiparallel} if Axioms~\ref{ax:bulk}--\ref{ax:cyclic} are satisfied. Equivalently:
-\begin{enumerate}[label=(\roman*)]
-    \item There exists an involutive isometry $\Theta$ of $(\calM, g_{AB})$ such that $\Theta(\calU) = \calA$.
-    \item $\calU$ and $\calA$ are connected through a single bulk dimension $\dimU$, with $\calO = \mathrm{Fix}(\Theta)$ a codimension-1 hypersurface.
-    \item The combined manifold $\calM = \calU \cup_{\calO} \calA$ admits a metric $g_{AB}$ satisfying Eq.~\eqref{eq:bulk_einstein} in the bulk and the Israel junction conditions (Eq.~\eqref{eq:israel}) at $\calO$.
-\end{enumerate}
+A pair $(\calU, \calA)$ is \textit{antiparallel} if Axioms~\ref{ax:bulk}--\ref{ax:cyclic} are satisfied.
 \end{definition}
 
 
@@ -326,32 +292,26 @@ where $r_c$ is the compactification radius of the orbifold $S^1/\mathbb{Z}_2$. T
 \subsection{Israel Junction Conditions at the Origin}
 \label{sec:junction}
 
-The physics of energy transfer between $\calU$ and $\calA$ is governed by the \textbf{Israel junction conditions}, which relate the discontinuity in the extrinsic curvature across $\calO$ to the stress-energy localized on the hypersurface.
-
-The \textbf{extrinsic curvature} (second fundamental form) of $\calO$ embedded in $\calM$ is:
+Energy transfer between $\calU$ and $\calA$ is governed by the Israel junction conditions. The extrinsic curvature of $\calO$ in $\calM$ is:
 \begin{equation}
 \label{eq:extrinsic}
 K_{\mu\nu} = -h^\alpha{}_\mu\,h^\beta{}_\nu\,\nabla_\alpha\,n_\beta = -\frac{1}{2}\,\mathcal{L}_n\,h_{\mu\nu}
 \end{equation}
-where $\nabla$ is the covariant derivative compatible with $g_{AB}$, $n^\alpha$ is the unit normal to $\calO$, and $\mathcal{L}_n$ denotes the Lie derivative along $n$. The extrinsic curvature measures how the hypersurface bends within the ambient spacetime.
-
-The Israel junction conditions then state:
+The junction conditions are:
 \begin{equation}
 \label{eq:israel}
 \boxed{\left[K_{\mu\nu}\right] - \left[K\right]\,h_{\mu\nu} = -\kappa_5^2\,S_{\mu\nu}}
 \end{equation}
-where $[K_{\mu\nu}] = K_{\mu\nu}^{(\calA)} - K_{\mu\nu}^{(\calU)}$ is the jump in extrinsic curvature across $\calO$, $K = h^{\mu\nu}K_{\mu\nu}$ is its trace, $\kappa_5^2 = 8\pi G_5$, and $S_{\mu\nu}$ is the surface stress-energy tensor on $\calO$.
-
-For a $\mathbb{Z}_2$-symmetric orbifold (as in the Randall--Sundrum construction), the junction conditions simplify. Writing $S_{\mu\nu} = -\lambda\,h_{\mu\nu} + \tau_{\mu\nu}$, where $\lambda$ is the brane tension and $\tau_{\mu\nu}$ is the matter stress-energy on the brane:
+where $[K_{\mu\nu}]$ is the jump across $\calO$, $K = h^{\mu\nu}K_{\mu\nu}$, and $S_{\mu\nu}$ is the surface stress-energy. For a $\mathbb{Z}_2$-symmetric orbifold, writing $S_{\mu\nu} = -\lambda\,h_{\mu\nu} + \tau_{\mu\nu}$ (brane tension $\lambda$, matter $\tau_{\mu\nu}$):
 \begin{equation}
 \label{eq:israel_Z2}
 K_{\mu\nu} = -\frac{\kappa_5^2}{2}\left(\tau_{\mu\nu} - \frac{1}{3}\,h_{\mu\nu}\,\tau\right) - \frac{\kappa_5^2\lambda}{6}\,h_{\mu\nu}
 \end{equation}
-where $\tau = h^{\mu\nu}\tau_{\mu\nu}$. This equation governs the energy transfer at the origin: the matter content on $\calO$ determines the extrinsic curvature, which in turn controls how the geometry of $\calU$ connects to that of $\calA$.
+where $\tau = h^{\mu\nu}\tau_{\mu\nu}$.
 
 \subsection{Warped Geometry and the Warp Factor}
 
-The exponential warp factor $e^{-2k|\dimU|}$ in Eq.~\eqref{eq:RS_metric} provides a natural mechanism for the hierarchy between energy scales. In tensor language, the 5D metric ansatz is:
+The 5D metric ansatz is:
 \begin{equation}
 \label{eq:5D_metric_tensor}
 g_{AB}\,dx^A\,dx^B = e^{-2\sigma(\dimU)}\,\tilde{g}_{\mu\nu}(x)\,dx^\mu\,dx^\nu + d\dimU^2
@@ -360,7 +320,7 @@ where $\sigma(\dimU) = k|\dimU|$ and $\tilde{g}_{\mu\nu}$ is the 4D metric on ea
 \begin{equation}
 R_{AB}^{(5)} = \begin{pmatrix} R_{\mu\nu}^{(4)} + e^{-2\sigma}\left(\sigma'' + 4\sigma'^2\right)\tilde{g}_{\mu\nu} & 0 \\ 0 & 4\sigma'' + 4\sigma'^2 \end{pmatrix}
 \end{equation}
-where primes denote $\partial/\partial\dimU$. The warping exponentially suppresses energy scales: a mass $m_0$ on the Planck brane appears as $m = m_0\,e^{-k\pi r_c}$ on the visible brane.
+where primes denote $\partial/\partial\dimU$.
 
 \begin{proposition}[Warped Energy Transfer]
 \label{prop:energy_transfer}
@@ -388,119 +348,67 @@ The junction conditions~\eqref{eq:israel} impose an additional constraint: the d
 Combining both contributions gives Eq.~\eqref{eq:energy_transfer}.
 \end{proof}
 
-\subsection{Connection to Horava--Witten Theory}
-
-The ACM's dimensional structure is naturally embedded in the Horava--Witten compactification of M-theory \citep{HoravaWitten1996}. The effective 5D theory \citep{Lukas1998} has the action:
-\begin{equation}
-\label{eq:5D_action}
-S = \int_{\calM} d^5x\,\sqrt{-g}\left[\frac{M_5^3}{2}\,R - \frac{1}{2}\,g^{AB}\,\partial_A\phi\,\partial_B\phi - V(\phi)\right] + \sum_{i=\calU,\calA}\int_{\Sigma_i} d^4x\,\sqrt{-h}\,\mathcal{L}_i
-\end{equation}
-where $R = g^{AB}R_{AB}$ is the 5D Ricci scalar, $h = \det(h_{\mu\nu})$ is the determinant of the induced metric on each brane $\Sigma_i$, and $\mathcal{L}_i$ encodes the brane-localized matter and tension. Variation of this action with respect to $g^{AB}$ yields the bulk field equations Eq.~\eqref{eq:bulk_einstein}; variation with respect to the embedding yields the junction conditions Eq.~\eqref{eq:israel}.
-
-
 % ============================================================
 % 5. MATHEMATICAL FRAMEWORK
 % ============================================================
 \section{Mathematical Framework}
 \label{sec:mathematical_framework}
 
-\subsection{Deriving the Brane Friedmann Equations from the Bulk Geometry}
+\subsection{Brane Friedmann Equations from Bulk Geometry}
 \label{sec:SMS}
 
-The cosmological evolution on each brane is not postulated but \textit{derived} from the 5D Einstein equations via the Gauss--Codazzi decomposition and the bulk Weyl tensor. This derivation, due to Shiromizu, Maeda, and Sasaki (2000), is the tensorial heart of the ACM.
+The brane cosmology is derived---not postulated---from the 5D Einstein equations via the Gauss--Codazzi decomposition \citep{SMS2000}.
 
-\subsubsection{The Gauss--Codazzi Equations}
+\subsubsection{Gauss--Codazzi Equations}
 
-The Gauss equation relates the intrinsic curvature of the brane to the bulk curvature and the extrinsic curvature:
+The Gauss equation relates brane and bulk curvature:
 \begin{equation}
 \label{eq:gauss}
 R^{(4)}_{\mu\nu\alpha\beta} = R^{(5)}_{ABCD}\,e^A{}_\mu\,e^B{}_\nu\,e^C{}_\alpha\,e^D{}_\beta + K_{\mu\alpha}\,K_{\nu\beta} - K_{\mu\beta}\,K_{\nu\alpha}
 \end{equation}
-where $R^{(4)}_{\mu\nu\alpha\beta}$ is the 4D Riemann tensor on the brane, $R^{(5)}_{ABCD}$ is the 5D Riemann tensor, and the $K_{\mu\nu}$ terms encode the bending of the brane.
-
-The Codazzi equation constrains the divergence of the extrinsic curvature:
+The Codazzi equation:
 \begin{equation}
 \label{eq:codazzi}
 D_\nu K^{\nu}{}_{\mu} - D_\mu K = R^{(5)}_{AB}\,n^A\,e^B{}_\mu
 \end{equation}
-where $D_\mu$ is the covariant derivative on the brane compatible with $h_{\mu\nu}$.
+\subsubsection{Effective 4D Einstein Equations (SMS)}
 
-\subsubsection{The Effective 4D Einstein Equations (Shiromizu--Maeda--Sasaki)}
-
-Contracting the Gauss equation~\eqref{eq:gauss} and using the junction conditions~\eqref{eq:israel_Z2} to eliminate the extrinsic curvature in favor of the brane matter content, one obtains the \textit{effective 4D Einstein equations on the brane}:
+Contracting Eq.~\eqref{eq:gauss} and eliminating $K_{\mu\nu}$ via Eq.~\eqref{eq:israel_Z2} yields the effective brane equations:
 \begin{equation}
 \label{eq:SMS}
 \boxed{G_{\mu\nu} = -\Lambda_4\,g_{\mu\nu} + 8\pi G_4\,T_{\mu\nu} + \kappa_5^4\,\Pi_{\mu\nu} - E_{\mu\nu}}
 \end{equation}
-where $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}R\,g_{\mu\nu}$ is the 4D Einstein tensor, and the terms on the right are:
+with $\Lambda_4 = \frac{\kappa_5^2}{2}(\Lambda_5 + \kappa_5^2\lambda^2/6)$, $G_4 = \kappa_5^4\lambda/(48\pi)$, the quadratic stress-energy
+\begin{equation}
+\label{eq:Pi}
+\Pi_{\mu\nu} = -\frac{1}{4}\,T_{\mu\alpha}\,T^{\alpha}{}_{\nu} + \frac{1}{12}\,T\,T_{\mu\nu} + \frac{1}{8}\,g_{\mu\nu}\,T_{\alpha\beta}\,T^{\alpha\beta} - \frac{1}{24}\,g_{\mu\nu}\,T^2
+\end{equation}
+(the tensorial origin of the $\rho^2$ correction), and the projected bulk Weyl tensor
+\begin{equation}
+\label{eq:weyl_projection}
+E_{\mu\nu} = C^{(5)}_{ABCD}\,n^A\,e^B{}_\mu\,n^C\,e^D{}_\nu
+\end{equation}
+which is traceless and carries gravitational information from $\calA$ to $\calU$.
 
-\begin{enumerate}[label=(\roman*)]
-    \item The \textbf{effective 4D cosmological constant}, determined by the bulk cosmological constant and brane tension:
-    \begin{equation}
-    \Lambda_4 = \frac{\kappa_5^2}{2}\left(\Lambda_5 + \frac{\kappa_5^2\lambda^2}{6}\right)
-    \end{equation}
+\subsubsection{FRW Projection}
 
-    \item The \textbf{standard matter term} with the 4D Newton constant:
-    \begin{equation}
-    G_4 = \frac{\kappa_5^4\lambda}{48\pi}
-    \end{equation}
-
-    \item The \textbf{quadratic stress-energy tensor} $\Pi_{\mu\nu}$, arising from the $K^2$ terms in the Gauss equation:
-    \begin{equation}
-    \label{eq:Pi}
-    \Pi_{\mu\nu} = -\frac{1}{4}\,T_{\mu\alpha}\,T^{\alpha}{}_{\nu} + \frac{1}{12}\,T\,T_{\mu\nu} + \frac{1}{8}\,g_{\mu\nu}\,T_{\alpha\beta}\,T^{\alpha\beta} - \frac{1}{24}\,g_{\mu\nu}\,T^2
-    \end{equation}
-    where $T = g^{\mu\nu}T_{\mu\nu}$. This is the tensorial origin of the $\rho^2$ correction in braneworld cosmology.
-
-    \item The \textbf{electric part of the bulk Weyl tensor}, projected onto the brane:
-    \begin{equation}
-    \label{eq:weyl_projection}
-    E_{\mu\nu} = C^{(5)}_{ABCD}\,n^A\,e^B{}_\mu\,n^C\,e^D{}_\nu
-    \end{equation}
-    This tensor is traceless ($E^\mu{}_\mu = 0$), symmetric, and encodes the nonlocal influence of the bulk gravitational field on the brane. In the ACM, $E_{\mu\nu}$ carries gravitational information from the antiparallel domain $\calA$.
-\end{enumerate}
-
-\subsubsection{Projection to FRW Cosmology}
-
-For a homogeneous, isotropic brane with metric $ds^2_{(4)} = -dt^2 + a^2(t)\,\gamma_{ij}\,dx^i\,dx^j$ and a perfect-fluid stress-energy $T_{\mu\nu} = (\rho + p)\,u_\mu\,u_\nu + p\,g_{\mu\nu}$, the $(0,0)$ component of Eq.~\eqref{eq:SMS} yields the \textbf{modified Friedmann equation}:
+For an FRW brane with perfect-fluid matter, the $(0,0)$ component of Eq.~\eqref{eq:SMS} yields:
 
 \begin{equation}
 \label{eq:friedmann1}
 H^2 = \frac{8\pi G}{3}\rho - \frac{k}{a^2} + \frac{\Lambda_4}{3} + \frac{\kappa_5^4}{36}\rho^2 + \frac{\mu}{a^4}
 \end{equation}
 
-where:
-\begin{itemize}
-    \item $\kappa_5^4\rho^2/36 = \rho^2/(2\lambda)$ is the \textbf{quadratic density correction} from $\Pi_{\mu\nu}$. It dominates at high energies ($\rho \gg \lambda$) near the bounce.
-    \item $\mu/a^4$ is the \textbf{dark radiation term} from $E_{\mu\nu}$, scaling as radiation. In the ACM, this term encodes the gravitational state of $\calA$---it is the channel through which the antiparallel domain's geometry influences $\calU$.
-\end{itemize}
-
-The trace and traceless parts of the spatial components of Eq.~\eqref{eq:SMS} give the generalized Raychaudhuri equation:
+where $\rho^2/(2\lambda)$ is the braneworld correction from $\Pi_{\mu\nu}$ and $\mu/a^4$ is the dark radiation from $E_{\mu\nu}$, encoding the gravitational state of $\calA$. The generalized Raychaudhuri equation:
 \begin{equation}
 \label{eq:friedmann2}
 \frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\left(\rho + 3p\right) + \frac{\Lambda_4}{3} - \frac{\kappa_5^4}{36}\rho(\rho + 3p) - \frac{\kappa_5^4}{18}\rho\,p
 \end{equation}
 
-Every term in these equations is \textit{derived} from the bulk tensor $G_{AB}$, the junction conditions, and the Weyl projection---not postulated.
-
-\subsection{The Weyl Curvature Tensor and Gravitational Entropy}
+\subsection{Weyl Curvature and Gravitational Entropy}
 \label{sec:weyl}
 
-The Weyl tensor plays a dual role in the ACM: it mediates inter-domain communication via $E_{\mu\nu}$, and it encodes the gravitational entropy. The 5D Riemann tensor decomposes as:
-\begin{equation}
-\label{eq:riemann_decomp}
-R^{(5)}_{ABCD} = C^{(5)}_{ABCD} + \frac{2}{3}\left(g_{A[C}\,R^{(5)}_{D]B} - g_{B[C}\,R^{(5)}_{D]A}\right) - \frac{R^{(5)}}{6}\,g_{A[C}\,g_{D]B}
-\end{equation}
-where $C^{(5)}_{ABCD}$ is the Weyl tensor---the traceless part of the Riemann tensor, encoding the ``free'' gravitational field (tidal forces, gravitational waves) that is not locally determined by matter.
-
-In standard cosmology, the \textbf{Weyl curvature hypothesis} (Penrose, 1979) states that at the Big Bang, $C_{abcd} \to 0$, corresponding to low gravitational entropy. As structure forms, $C_{abcd}$ grows, reaching its maximum inside black holes. In the ACM, the Weyl curvature is naturally reset at each bounce: the ekpyrotic contraction drives the universe toward homogeneity ($C_{abcd} \to 0$) before the bounce, satisfying the Weyl curvature hypothesis \textit{dynamically} rather than as an \textit{ad hoc} boundary condition.
-
-This connection is quantified by the Bel--Robinson tensor, a symmetric, traceless tensor constructed from the Weyl tensor that serves as a gravitational analogue of the electromagnetic stress-energy:
-\begin{equation}
-\label{eq:bel_robinson}
-T^{(\text{grav})}_{\mu\nu\alpha\beta} = C_{\mu\rho\alpha\sigma}\,C_\nu{}^\rho{}_\beta{}^\sigma + {}^*C_{\mu\rho\alpha\sigma}\,{}^*C_\nu{}^\rho{}_\beta{}^\sigma
-\end{equation}
-where ${}^*C$ is the dual Weyl tensor. The ``gravitational energy density'' measured by an observer with 4-velocity $u^\mu$ is $\rho_{\text{grav}} \propto T^{(\text{grav})}_{\mu\nu\alpha\beta}\,u^\mu u^\nu u^\alpha u^\beta$.
+Penrose's Weyl curvature hypothesis requires $C_{\mu\nu\alpha\beta} \to 0$ at the Big Bang (low gravitational entropy). In the ACM, this is not an \textit{ad hoc} boundary condition but a dynamical consequence of ekpyrotic contraction:
 
 \begin{theorem}[Ekpyrotic Smoothing]
 \label{thm:ekpyrotic_smoothing}
@@ -528,20 +436,12 @@ Under the hypotheses of Theorem~\ref{thm:ekpyrotic_smoothing}, the Weyl curvatur
 \end{lemma}
 
 \begin{proof}
-In an FRW spacetime, $C_{\mu\nu\alpha\beta} \equiv 0$ identically, since the Weyl tensor is the traceless part of the Riemann tensor and FRW is conformally flat. The Weyl tensor of a perturbed FRW metric can be decomposed into electric and magnetic parts:
-\begin{equation}
-E_{\mu\nu} = C_{\mu\alpha\nu\beta}\,u^\alpha u^\beta, \qquad B_{\mu\nu} = {}^*C_{\mu\alpha\nu\beta}\,u^\alpha u^\beta.
-\end{equation}
-For scalar perturbations, $B_{\mu\nu} = 0$ and $E_{\mu\nu}$ is sourced by the shear $\sigma_{\mu\nu}$ and density gradients. By Theorem~\ref{thm:ekpyrotic_smoothing}, $\sigma_{\mu\nu}/\rho_\phi \to 0$, so the metric approaches FRW and $C_{\mu\nu\alpha\beta} \to 0$.
-
-More precisely, the dominant contribution to the Weyl tensor from anisotropies scales as $|C_{\mu\nu\alpha\beta}| \sim \rho_{\mathrm{aniso}} \propto a^{-6}$, while the Ricci contribution scales as $|R_{\mu\nu}| \sim \rho_\phi \propto a^{-3(1+w)}$. The ratio $|C|/|R| \propto a^{3(w-1)} \to 0$, confirming that the Weyl contribution becomes subdominant.
-
-Since $\rho_{\mathrm{grav}} \propto T^{(\mathrm{grav})}_{\mu\nu\alpha\beta}u^\mu u^\nu u^\alpha u^\beta \propto |C|^2$, we have $\rho_{\mathrm{grav}} \to 0$ at the bounce. This provides a \textit{dynamical} realization of Penrose's Weyl curvature hypothesis: low gravitational entropy at the Big Bang is not an \textit{ad hoc} initial condition but an automatic consequence of ekpyrotic contraction.
+FRW is conformally flat, so $C_{\mu\nu\alpha\beta} \equiv 0$ for exact FRW. For perturbations, the Weyl tensor is sourced by the shear: $|C_{\mu\nu\alpha\beta}| \sim \rho_{\mathrm{aniso}} \propto a^{-6}$, while $|R_{\mu\nu}| \sim \rho_\phi \propto a^{-3(1+w)}$. By Theorem~\ref{thm:ekpyrotic_smoothing}, $|C|/|R| \propto a^{3(w-1)} \to 0$ during contraction, so $C_{\mu\nu\alpha\beta} \to 0$ at the bounce.
 \end{proof}
 
-\subsection{Scalar Field Dynamics and the Interbrane Potential}
+\subsection{Scalar Field Dynamics}
 
-The interbrane distance is parametrized by a scalar field (modulus) $\phi$, defined covariantly as:
+The interbrane distance is parametrized by a modulus $\phi$:
 \begin{equation}
 \label{eq:phi_distance}
 \phi = M_5^{3/2}\int_{\calU}^{\calA} \sqrt{g_{\dimU\dimU}}\;d\dimU
@@ -552,14 +452,12 @@ The stress-energy tensor of $\phi$ is:
 \label{eq:phi_stress}
 T_{\mu\nu}^{(\phi)} = \nabla_\mu\phi\,\nabla_\nu\phi - g_{\mu\nu}\left(\frac{1}{2}\,g^{\alpha\beta}\nabla_\alpha\phi\,\nabla_\beta\phi + V(\phi)\right)
 \end{equation}
-which yields the energy density $\rho_\phi = \frac{1}{2}\dot{\phi}^2 + V(\phi)$ and pressure $p_\phi = \frac{1}{2}\dot{\phi}^2 - V(\phi)$ in the FRW background. The covariant equation of motion follows from $\nabla^\mu T_{\mu\nu}^{(\phi)} = 0$:
+with Klein--Gordon equation:
 \begin{equation}
 \label{eq:kg}
 \Box\,\phi - V'(\phi) = 0 \qquad\Longleftrightarrow\qquad g^{\mu\nu}\nabla_\mu\nabla_\nu\phi - \frac{dV}{d\phi} = 0
 \end{equation}
-which in the FRW background reduces to $\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$.
-
-Following the ekpyrotic paradigm \citep{Khoury2001}, we adopt a potential with the following features:
+Following the ekpyrotic paradigm \citep{Khoury2001}, the potential is:
 
 \begin{equation}
 \label{eq:potential}
@@ -570,13 +468,7 @@ V_{\text{bounce}}(\phi) & \text{(near bounce, } \phi \to \phi_{\text{min}})
 \end{cases}
 \end{equation}
 
-where $c \gg 1$ is a steepness parameter and $V_0 > 0$. The equation of state of the scalar field is:
-\begin{equation}
-\label{eq:eos_phi}
-w_\phi = \frac{\dot{\phi}^2/2 - V(\phi)}{\dot{\phi}^2/2 + V(\phi)}
-\end{equation}
-
-During the ekpyrotic phase, $|V(\phi)| \gg \dot{\phi}^2/2$ is negative, so the kinetic energy dominates and $w_\phi \approx (c^2 - 3)/(c^2 + 3) \to 1$ for $c \gg 1$. More precisely, for $c^2 \gg 6$, we have $w_\phi \gg 1$, which is the ultra-stiff equation of state crucial for generating a nearly scale-invariant perturbation spectrum and for suppressing anisotropic growth (the BKL instability).
+where $c \gg 1$ and $V_0 > 0$. The equation of state $w_\phi = (\dot{\phi}^2/2 - V)/(\dot{\phi}^2/2 + V)$ gives $w_\phi \approx c^2/3 - 1 \gg 1$ in the ekpyrotic phase, which is the ultra-stiff regime that suppresses anisotropies and generates nearly scale-invariant perturbations.
 
 \begin{theorem}[Ekpyrotic Attractor]
 \label{thm:attractor}
@@ -604,39 +496,19 @@ The ACM cycle is structurally stable: small perturbations to the initial conditi
 
 \subsection{Bounce Dynamics from Loop Quantum Cosmology}
 
-The classical Einstein equations $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ predict a singularity when $a \to 0$: the Kretschner scalar $K = R_{\mu\nu\alpha\beta}R^{\mu\nu\alpha\beta} \to \infty$, and all timelike geodesics terminate. The Penrose--Hawking singularity theorems \citep{HawkingPenrose1970} prove this is generic, given the strong energy condition $R_{\mu\nu}\,u^\mu u^\nu \geq 0$ for all timelike $u^\mu$.
-
-However, Loop Quantum Cosmology (LQC) replaces the classical singularity with a quantum bounce \citep{Bojowald2001, Ashtekar2006}. The key insight is that quantum geometry---specifically, the discrete spectrum of the area operator with minimum eigenvalue $\Delta = 4\sqrt{3}\,\pi\gamma\,\lpl^2$ (where $\gamma \approx 0.2375$ is the Barbero--Immirzi parameter)---modifies the gravitational sector of the Einstein equations. The effective Einstein equations in LQC take the form:
-\begin{equation}
-\label{eq:lqc_einstein}
-G_{\mu\nu} = 8\pi G\,T_{\mu\nu}^{\text{eff}}
-\end{equation}
-where the effective stress-energy tensor incorporates quantum geometry corrections:
-\begin{equation}
-\label{eq:T_eff}
-T_{\mu\nu}^{\text{eff}} = T_{\mu\nu} - \frac{\rho}{\rhoc}\,T_{\mu\nu} + \calO\left(\frac{\rho^2}{\rhoc^2}\right)\text{ (higher-order holonomy corrections)}
-\end{equation}
-
-Projecting to FRW symmetry, this yields the \textbf{modified Friedmann equation}:
+Classical GR predicts a singularity at $a \to 0$ \citep{HawkingPenrose1970}. LQC replaces it with a quantum bounce \citep{Bojowald2001, Ashtekar2006}: the discrete area spectrum (minimum eigenvalue $\Delta = 4\sqrt{3}\pi\gamma\lpl^2$, $\gamma \approx 0.2375$) modifies the Friedmann equation to:
 \begin{equation}
 \label{eq:lqc_friedmann}
 \boxed{H^2 = \frac{8\pi G}{3}\rho\left(1 - \frac{\rho}{\rhoc}\right)}
 \end{equation}
 
-where $\rhoc \approx 0.41\,\rpl \approx 2.1 \times 10^{96}\,\text{kg/m}^3$. The properties are:
-\begin{enumerate}[label=(\roman*)]
-    \item $\rho \ll \rhoc$: recovers classical GR ($G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$).
-    \item $\rho = \rhoc$: $H = 0$---the bounce. The scale factor reaches $\amin > 0$.
-    \item $\rho > \rhoc$: $H^2 < 0$ is forbidden---the density is bounded, resolving the singularity.
-\end{enumerate}
-
-The modified Raychaudhuri equation (from the trace of $\nabla^\mu G_{\mu\nu} = 0$):
+where $\rhoc \approx 0.41\,\rpl$. At $\rho = \rhoc$: $H = 0$ (the bounce); for $\rho > \rhoc$: $H^2 < 0$ is forbidden. The modified Raychaudhuri equation:
 \begin{equation}
 \label{eq:lqc_raychaudhuri}
 \dot{H} = -4\pi G(\rho + p)\left(1 - \frac{2\rho}{\rhoc}\right)
 \end{equation}
 
-At the bounce, $\dot{H} = +4\pi G(\rho + p) > 0$: the Raychaudhuri equation---which classically guarantees geodesic focusing ($\dot{H} < 0$ when $\rho + p > 0$)---\textit{reverses sign}. The quantum geometry correction in $T_{\mu\nu}^{\text{eff}}$ effectively violates the strong energy condition, evading the Penrose--Hawking theorems without requiring exotic matter.
+At the bounce, $\dot{H} > 0$: the strong energy condition is effectively violated, evading the Penrose--Hawking theorems.
 
 \begin{theorem}[Singularity Avoidance]
 \label{thm:singularity_avoidance}
@@ -664,17 +536,10 @@ The spacetime $(\calM, g_{AB})$ is timelike and null geodesically complete throu
 Since $a(t) \geq \amin > 0$, the FRW metric $ds^2 = -dt^2 + a^2(t)\gamma_{ij}dx^i dx^j$ is regular for all $t$. The Kretschner scalar $K = R_{\mu\nu\alpha\beta}R^{\mu\nu\alpha\beta}$ is a polynomial in $H$, $\dot{H}$, $k/a^2$, all of which remain finite since $a > 0$ and $H, \dot{H}$ are bounded. Timelike and null geodesics can be extended through the bounce by standard ODE existence theory (Picard--Lindel\"{o}f), since the Christoffel symbols $\Gamma^\mu{}_{\nu\alpha}$ remain $C^\infty$ for $a > 0$.
 \end{proof}
 
-In the ACM, the LQC bounce provides the concrete physical mechanism for energy transfer through the origin $\calO$:
-
-\begin{conjecture}[ACM Bounce]
-\label{conj:bounce}
-At each bounce, the contracting domain reaches Planck density $\rhoc$ at the origin $\calO$. The quantum geometry of LQC prevents singularity formation (Theorem~\ref{thm:singularity_avoidance}), and the energy---now concentrated in a Planck-scale volume---is channeled through the bulk dimension $\dimU$ into the antiparallel domain, where it drives the expansion of the next cycle.
-\end{conjecture}
-
-\subsection{Combined LQC--Braneworld Effective Equations}
+\subsection{Combined LQC--Braneworld Equations}
 \label{sec:combined}
 
-A natural question is whether the LQC quantum bounce (Axiom~\ref{ax:bounce}) and the braneworld modifications from the SMS equations~\eqref{eq:SMS} can be consistently combined. We now show that they can, yielding a unified effective Friedmann equation.
+The LQC and braneworld corrections operate at different scales and can be consistently combined:
 
 \begin{proposition}[Unified Modified Friedmann Equation]
 \label{prop:unified_friedmann}
@@ -687,42 +552,8 @@ where the LQC factor $(1 - \rho/\rhoc)$ dominates at Planck densities and the br
 \end{proposition}
 
 \begin{proof}
-The SMS equations~\eqref{eq:SMS} yield the braneworld Friedmann equation $H^2 = (8\pi G/3)\rho + \rho^2/(6\lambda) + \mu/a^4 + \Lambda_4/3$, which can be written as $H^2 = (8\pi G/3)\rho(1 + \rho/2\lambda) + \cdots$.
-
-The LQC modification replaces $\rho \to \rho(1 - \rho/\rhoc)$ in the gravitational sector. The key observation is that these corrections operate at different energy scales: the brane tension $\lambda$ satisfies $\lambda \sim M_5^6/\Mpl^2$, while $\rhoc \sim \rpl \sim \Mpl^4$. For standard RS parameters, $\lambda \ll \rhoc$ (typically $\lambda/\rhoc \sim 10^{-10}$ or less), so there is a clear hierarchy of scales:
-\begin{equation}
-\rho \ll \lambda: \quad H^2 \approx \frac{8\pi G}{3}\rho \quad \text{(standard GR)}
-\end{equation}
-\begin{equation}
-\lambda \ll \rho \ll \rhoc: \quad H^2 \approx \frac{8\pi G}{3}\frac{\rho^2}{2\lambda} \quad \text{(braneworld regime)}
-\end{equation}
-\begin{equation}
-\rho \to \rhoc: \quad H^2 \to 0 \quad \text{(LQC bounce)}
-\end{equation}
-The factored form~\eqref{eq:unified_friedmann} interpolates smoothly between these regimes and preserves the essential property $H^2 = 0$ at $\rho = \rhoc$, guaranteeing the bounce.
-
-Formally, this factorization arises from the effective action approach to LQC on a brane \citep{Ashtekar2006}, where the holonomy corrections modify the gravitational sector while the braneworld corrections modify the matter sector. The two corrections commute at the level of the effective Friedmann equation because they act on different factors.
+The braneworld Friedmann equation is $H^2 = (8\pi G/3)\rho(1 + \rho/2\lambda) + \cdots$, and LQC replaces $\rho \to \rho(1 - \rho/\rhoc)$. Since $\lambda \ll \rhoc$ (typically $\lambda/\rhoc \sim 10^{-10}$), the corrections operate at different scales: standard GR for $\rho \ll \lambda$, braneworld for $\lambda \ll \rho \ll \rhoc$, and bounce at $\rho \to \rhoc$. The factored form~\eqref{eq:unified_friedmann} interpolates smoothly and preserves $H^2 = 0$ at $\rho = \rhoc$.
 \end{proof}
-
-\begin{remark}
-Eq.~\eqref{eq:unified_friedmann} shows that the braneworld $\rho^2$ enhancement actually \textit{assists} the bounce: the enhanced density drives the system toward $\rhoc$ more rapidly during contraction, shortening the bounce timescale.
-\end{remark}
-
-\subsection{Scale Factor Evolution}
-
-The scale factor in the ACM exhibits a characteristic profile. For a single cycle in domain $\calU$, we parametrize:
-
-\begin{equation}
-\label{eq:scale_factor}
-a(t) = \amin\left[1 + \left(\frac{t - t_b}{\tau}\right)^2\right]^{1/2n}\left[\frac{1 + \alpha\,(t - t_b)/\tau}{1 + \beta\,(t - t_b)^2/\tau^2}\right]
-\end{equation}
-
-where $t_b$ is the time of the bounce, $\tau$ is the characteristic timescale, $n$ determines the bounce profile, and $\alpha, \beta$ are asymmetry parameters that encode the difference between the expansion and contraction phases. Near the bounce ($|t - t_b| \ll \tau$):
-\begin{equation}
-a(t) \approx \amin\left[1 + \frac{1}{2n}\left(\frac{t - t_b}{\tau}\right)^2\right]
-\end{equation}
-which gives the parabolic velocity profile $\dot{a} \propto (t - t_b)$---the ``gradual halt'' described qualitatively in the original formulation of the theory.
-
 
 % ============================================================
 % 6. THE DARK MATTER SPARK
@@ -730,52 +561,33 @@ which gives the parabolic velocity profile $\dot{a} \propto (t - t_b)$---the ``g
 \section{The Dark Matter Spark Mechanism}
 \label{sec:dark_matter_spark}
 
-\subsection{Motivation}
-
-A central claim of the ACM is that the initial energy seeding each cycle does not arise from nothing but from the interaction of pre-existing dark matter at the origin. We now develop this mechanism quantitatively.
-
 \subsection{Self-Interacting Dark Matter at the Origin}
 
-The standard cold dark matter (CDM) model treats dark matter as collisionless. However, self-interacting dark matter (SIDM) was proposed by \citet{SpergelSteinhardt2000} and has since been extensively developed \citep{TulinYu2018}. SIDM particles interact with a cross section:
+Self-interacting dark matter (SIDM) \citep{SpergelSteinhardt2000, TulinYu2018} has cross section:
 \begin{equation}
 \frac{\sigma}{m} \sim 0.1 - 10\;\text{cm}^2/\text{g}
 \end{equation}
-consistent with astrophysical constraints from the Bullet Cluster \citep{Clowe2006} and galaxy rotation curves.
-
-In the ACM, during the contraction phase of a cycle, the density of all matter---including dark matter---increases as $\rho_{\text{DM}} \propto a^{-3}$. As the domain approaches the bounce at $a \to \amin$, the dark matter density reaches:
+consistent with Bullet Cluster constraints \citep{Clowe2006}. During contraction, $\rho_{\text{DM}} \propto a^{-3}$, reaching at the bounce:
 \begin{equation}
 \label{eq:dm_density_bounce}
 \rho_{\text{DM}}^{(\text{bounce})} = \rho_{\text{DM},0}\left(\frac{a_0}{\amin}\right)^3
 \end{equation}
 
-For $\amin \sim \lpl$ (the Planck length), this density approaches Planck-scale values, at which dark matter self-interactions become dominant. The interaction rate per particle is:
+For $\amin \sim \lpl$, the interaction rate:
 \begin{equation}
 \Gamma_{\text{SIDM}} = n_{\text{DM}}\,\langle\sigma v\rangle \propto \frac{\rho_{\text{DM}}}{m_{\text{DM}}}\,\langle\sigma v\rangle
 \end{equation}
 
-At Planck-scale densities, $\Gamma_{\text{SIDM}}$ vastly exceeds the Hubble rate, meaning that dark matter reaches thermal equilibrium. The energy released in these interactions---annihilation, scattering, and potential phase transitions in the dark sector---constitutes the ``spark'' that seeds the next cycle.
+vastly exceeds the Hubble rate at Planck densities. Dark matter thermalizes, and the energy released (annihilation, scattering, dark-sector phase transitions) constitutes the ``spark'' seeding the next cycle.
 
 \subsection{Dark Matter as a Bulk Species}
 
-In braneworld scenarios, dark matter may consist of particles that propagate in the bulk rather than being confined to the brane \citep{Servant2003}. Kaluza--Klein excitations of bulk fields are natural dark matter candidates. If dark matter resides in the bulk dimension $\dimU$, it has a unique role in the ACM: it is the only matter species that can mediate interactions \textit{between} the two domains $\calU$ and $\calA$, because brane-localized matter cannot leave its own brane.
+If dark matter consists of bulk-propagating Kaluza--Klein excitations \citep{Servant2003}, it is the only species that can mediate interactions between $\calU$ and $\calA$ (brane-localized matter cannot leave its brane).
 
 \begin{conjecture}[Dark Spark]
 \label{conj:dark_spark}
-Bulk-propagating dark matter particles, accumulating at the origin $\calO$ during contraction, undergo self-interactions that release energy into the bulk. This energy, guided by the warped geometry of Eq.~\eqref{eq:RS_metric}, is preferentially deposited on the antiparallel brane $\calA$, initiating its expansion.
+Bulk-propagating dark matter, accumulating at $\calO$ during contraction, undergoes self-interactions that release energy into the bulk. This energy, guided by the warp factor $e^{-2k|\dimU|}$, is deposited on the antiparallel brane $\calA$, initiating its expansion.
 \end{conjecture}
-
-\subsection{Coupled Dark Energy--Dark Matter}
-
-The interplay between dark matter and dark energy is crucial for the cyclic dynamics. Following \citet{Amendola2000}, we consider a coupled quintessence model where the scalar field $\phi$ (the modulus governing the interbrane distance) couples to the dark matter density:
-\begin{equation}
-\label{eq:coupled_quintessence}
-\dot{\rho}_{\text{DM}} + 3H\rho_{\text{DM}} = \beta\,\frac{\dot{\phi}}{\Mpl}\,\rho_{\text{DM}}
-\end{equation}
-\begin{equation}
-\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = -\beta\,\frac{\rho_{\text{DM}}}{\Mpl}
-\end{equation}
-
-where $\beta$ is a dimensionless coupling constant. This coupling ensures that dark matter and the interbrane modulus co-evolve: as $\phi$ decreases during contraction (branes approaching), energy is transferred from the modulus to dark matter, further increasing its density at the bounce.
 
 
 % ============================================================
@@ -786,38 +598,15 @@ where $\beta$ is a dimensionless coupling constant. This coupling ensures that d
 
 \subsection{The Spatial Halt}
 
-The \textit{spatial halt} corresponds to the moment of maximum expansion in a given cycle, when $\dot{a} = 0$ and $H = 0$ while $\ddot{a} < 0$ (the universe transitions from expansion to contraction). From Eq.~\eqref{eq:friedmann1}, the halt occurs when:
+The spatial halt occurs at maximum expansion ($H = 0$, $\ddot{a} < 0$). From Eq.~\eqref{eq:friedmann1}, this requires:
 \begin{equation}
 \frac{8\pi G}{3}\rho = \frac{k}{a^2} - \frac{\Lambda}{3} - \frac{\rho^2}{2\lambda} + \frac{\mu}{a^4}
 \end{equation}
+For a closed universe ($k=+1$), the halt is driven by the scalar field reaching the plateau of $V(\phi)$, after which the residual interbrane attraction reverses the expansion.
 
-For a spatially closed universe ($k = +1$), a halt is possible even with $\Lambda > 0$ if the spatial curvature term eventually dominates. In the ACM, the halt is driven by the scalar field potential: as $\phi$ reaches the plateau of $V(\phi)$ (Eq.~\eqref{eq:potential}), the dark energy phase begins. The quintessence field $\phi$ then slowly evolves, and the slight residual attraction between the branes eventually reverses the expansion.
+\subsection{Spatial Ripples}
 
-\subsection{Parabolic Velocity Profile}
-
-The velocity of expansion $\dot{a}(t)$ near the spatial halt exhibits a parabolic profile. Let $t_h$ be the time of the halt and expand $a(t)$ in a Taylor series:
-\begin{equation}
-a(t) = a_h + \frac{1}{2}\ddot{a}_h\,(t - t_h)^2 + \calO\left((t - t_h)^3\right)
-\end{equation}
-where $a_h = a(t_h)$ and $\ddot{a}_h = \ddot{a}(t_h) < 0$. The velocity is:
-\begin{equation}
-\dot{a}(t) = \ddot{a}_h\,(t - t_h) + \calO\left((t - t_h)^2\right)
-\end{equation}
-which is \textit{linear} near the halt---the parabolic profile is in the scale factor itself, and the velocity has a smooth zero-crossing. This is the formal realization of the ``gradual halt instead of abruptly halting'' described in the original formulation.
-
-\subsection{Spatial Ripples and Gravitational Wave Generation}
-
-During contraction, the central region of the domain---closest to the origin $\calO$ along $\dimU$---contracts fastest due to the warp factor $e^{-2k|\dimU|}$. This creates a gradient in the contraction rate across the domain, generating perturbations.
-
-We decompose the metric perturbations during contraction as:
-\begin{equation}
-ds^2 = -(1 + 2\Phi)\,dt^2 + a^2(t)(1 - 2\Psi)\delta_{ij}\,dx^i\,dx^j + a^2(t)\,h_{ij}^{TT}\,dx^i\,dx^j
-\end{equation}
-where $\Phi$ and $\Psi$ are scalar perturbations (Bardeen potentials) and $h_{ij}^{TT}$ is the transverse-traceless tensor perturbation (gravitational waves).
-
-The ``spatial ripple'' described in the original formulation corresponds to a coherent perturbation generated by the differential contraction rate. We derive its spectrum from cosmological perturbation theory.
-
-\subsubsection{Derivation from the Mukhanov--Sasaki Equation}
+During contraction, the warp factor $e^{-2k|\dimU|}$ creates a gradient in the contraction rate, generating perturbations. We derive their spectrum from the Mukhanov--Sasaki equation.
 
 The comoving curvature perturbation $\mathcal{R}$ satisfies the Mukhanov--Sasaki equation. Defining the canonical variable $v = z\mathcal{R}$, where $z = a\dot\phi/H$, one has:
 \begin{equation}
@@ -920,16 +709,7 @@ For the weaker claim in the theorem statement, using $\tau_N \propto S_N^{1/2}$ 
 The growth rate depends on $\eta_{\mathrm{bounce}}$ and $\Delta S_{\mathrm{spark}}$, both of which are in principle calculable from the junction conditions and the SIDM cross section. The theorem shows that monotonic growth is \textit{generic} (requiring only $\Delta S_{\mathrm{spark}} > 0$), while the specific growth rate requires knowledge of the bounce microphysics.
 \end{remark}
 
-This is consistent with the second law of thermodynamics: entropy increases monotonically across cycles. The concern raised by \citet{PenroseRoadToReality} that entropy accumulation would eventually preclude structure formation is addressed by the dark energy dilution mechanism identified by \citet{SteinhardtTurok2002Science}: the entropy \textit{density} is reset to a low value by the exponential expansion, even as the total entropy grows.
-
-\subsection{The First Cycles}
-
-The ACM does not require a ``first'' cycle. However, if we trace the sequence backward, each earlier cycle was smaller, shorter, and lower in energy than its successor. In the limit $N \to -\infty$:
-\begin{equation}
-S_N \to 0, \quad \tau_N \to 0, \quad a_{\text{max},N} \to \lpl
-\end{equation}
-
-The earliest cycles were Planck-scale events: quantum-gravitational fluctuations with Planck-scale energies, durations of order $t_{\text{Pl}} \sim 5.4 \times 10^{-44}$ s, and sizes of order $\lpl \sim 1.6 \times 10^{-35}$ m. These were not ``Big Bangs'' in any conventional sense but quantum-scale oscillations of geometry, well within the regime described by LQC. The gradual amplification of these fluctuations over (hypothetically) $10^{100}$ or more cycles produced the energy content we observe in the present universe.
+This is consistent with the second law. The concern \citep{PenroseRoadToReality} that entropy accumulation precludes structure formation is resolved by dark energy dilution \citep{SteinhardtTurok2002Science}: the entropy \textit{density} resets to a low value even as total entropy grows.
 
 
 % ============================================================
@@ -940,18 +720,12 @@ The earliest cycles were Planck-scale events: quantum-gravitational fluctuations
 
 \subsection{Tensor-to-Scalar Ratio}
 
-The ACM, like the ekpyrotic model, predicts an extremely small tensor-to-scalar ratio:
+Perturbations are generated during slow contraction, not rapid expansion, so:
 \begin{equation}
 \label{eq:tensor_ratio}
 r \ll 0.001
 \end{equation}
-
-This is because the perturbations are generated during a phase of slow contraction (ekpyrotic phase), not rapid expansion (inflation). The ekpyrotic phase amplifies scalar perturbations through the entropic mechanism \citep{Lehners2007} but does not generate significant tensor perturbations. Current observational bounds are $r < 0.036$ at 95\% confidence \citep{BICEPKeck2021}. Future CMB experiments (CMB-S4, LiteBIRD) aim to reach $r \sim 0.001$:
-
-\begin{itemize}
-    \item If $r > 0.001$ is detected, the ACM (and all ekpyrotic models) would be strongly disfavored.
-    \item If $r < 0.001$ at high significance, this would be consistent with the ACM and inconsistent with many inflationary models.
-\end{itemize}
+Current bounds: $r < 0.036$ \citep{BICEPKeck2021}. A detection of $r > 0.001$ by CMB-S4 or LiteBIRD would disfavor the ACM.
 
 \subsection{Oscillatory Features in the Primordial Power Spectrum}
 
@@ -961,29 +735,15 @@ The spatial ripple mechanism (Section~\ref{sec:spatial_dynamics}) predicts oscil
     \item Corresponding oscillations in the matter power spectrum $P(k)$, detectable in galaxy surveys (DESI, Euclid, LSST/Rubin Observatory).
 \end{enumerate}
 
-The amplitude $\delta_{\text{ripple}}$ and wavelength $k_{\text{ripple}}$ are determined by the warp factor gradient and the contraction dynamics. A detection of coherent oscillations in both the CMB and matter power spectra, with a consistent $k_{\text{ripple}}$, would be strong evidence for the spatial ripple mechanism.
+A detection of coherent oscillations in both spectra with consistent $k_{\text{ripple}}$ would be strong evidence for the ACM.
 
 \subsection{Stochastic Gravitational Wave Background}
 
-The bounce event generates a stochastic gravitational wave background (SGWB) with a characteristic frequency determined by the bounce timescale:
+The bounce generates a stochastic background at:
 \begin{equation}
 f_{\text{bounce}} \sim \frac{1}{\tau_{\text{bounce}}}\left(\frac{a_b}{a_0}\right) \sim 10^{-18} - 10^{-9}\;\text{Hz}
 \end{equation}
-
-This frequency range spans the sensitivity bands of pulsar timing arrays (NANOGrav, EPTA, PPTA) and future space-based gravitational wave detectors (LISA, BBO, DECIGO). The NANOGrav collaboration has already reported evidence for a stochastic gravitational wave background at nanohertz frequencies \citep{NANOGrav2023}; while the leading interpretation is supermassive black hole binaries, a cosmological contribution from a bounce event remains a viable possibility.
-
-\subsection{Hawking Points in the CMB}
-
-\citet{An2020} reported evidence for anomalous hot spots in the CMB---``Hawking points''---that could be remnants of black hole evaporation from a previous cosmological cycle. In the ACM, such points would correspond to regions where energy from the previous cycle's black holes was concentrated during the bounce and imprinted on the CMB of the current cycle. While the statistical significance of the Hawking points claim is debated, future CMB experiments with higher angular resolution could provide a definitive test.
-
-\subsection{Anomalous CMB Correlations}
-
-The CPT conjugation between $\calU$ and $\calA$ implies specific correlation structures in the CMB:
-\begin{enumerate}[label=(\alph*)]
-    \item \textbf{Parity asymmetry:} The odd-$\ell$ multipoles should be statistically different from even-$\ell$ multipoles, reflecting the parity structure of the antiparallel domains.
-    \item \textbf{Large-angle anomalies:} The observed suppression of the CMB quadrupole ($\ell = 2$) and the alignment of low-$\ell$ multipoles (the ``axis of evil'') could be signatures of the boundary conditions imposed by the CPT conjugation at $\calO$.
-\end{enumerate}
-
+spanning the NANOGrav/LISA sensitivity bands. The NANOGrav 15-year evidence for a nanohertz background \citep{NANOGrav2023} is consistent with a cosmological bounce contribution.
 
 \subsection{Comparison with Competing Models}
 
@@ -1010,7 +770,6 @@ DM candidate & agnostic & must decay & $\nu_R$, $5{\times}10^8$ GeV & agnostic &
 \end{tabular}
 \end{table}
 
-The most distinctive ACM prediction---the oscillatory ripple feature in the primordial power spectrum---is unique among all models considered and provides a clear observational target for next-generation CMB experiments and galaxy surveys.
 
 
 % ============================================================
@@ -1021,44 +780,19 @@ The most distinctive ACM prediction---the oscillatory ripple feature in the prim
 
 \subsection{The BKL Instability}
 
-The Belinsky--Khalatnikov--Lifshitz (BKL) analysis \citep{BKL1970} shows that as a universe contracts toward a singularity, anisotropies grow chaotically (``mixmaster'' dynamics), potentially destroying any homogeneity or isotropy. This is a serious challenge for any cyclic model.
-
-The ACM addresses this rigorously through the ekpyrotic mechanism (Theorem~\ref{thm:ekpyrotic_smoothing}): during the contraction phase, the equation of state $w_\phi \gg 1$ ensures that the scalar field energy density grows faster than the anisotropy energy density ($\rho_{\text{aniso}} \propto a^{-6}$ versus $\rho_\phi \propto a^{-3(1+w)}$ with $w \gg 1$). As proved in Theorem~\ref{thm:ekpyrotic_smoothing}, the ratio $\rho_{\text{aniso}}/\rho_\phi \propto a^{3(w-1)} \to 0$ during contraction, and this smoothing is guaranteed to occur because the ekpyrotic scaling solution is an attractor (Theorem~\ref{thm:attractor}). These analytical results are consistent with \citet{Erickson2004} and have been dramatically confirmed by recent numerical relativity simulations.
-
-This theoretical argument has been dramatically confirmed by recent numerical relativity simulations. \citet{IjjasSteinhardt2024} used tetrad-based numerical relativity codes with gauge- and frame-invariant diagnostics to show that \textit{slow contraction robustly and rapidly smooths and flattens spacetime from initial conditions far outside the perturbative regime}---while inflation fails comparable tests. The key mechanism is \textbf{ultralocality}: during contraction with $w \gg 1$, each spatial point evolves essentially independently, so inhomogeneities are driven to zero regardless of their initial amplitude.
+The BKL analysis \citep{BKL1970} shows contracting universes develop chaotic anisotropies. The ACM resolves this via Theorem~\ref{thm:ekpyrotic_smoothing}: $\rho_{\mathrm{aniso}}/\rho_\phi \to 0$ during contraction, guaranteed by the attractor property (Theorem~\ref{thm:attractor}). This is confirmed by \citet{IjjasSteinhardt2024}, whose numerical relativity simulations show that slow contraction robustly smooths spacetime from far-from-perturbative initial conditions via ultralocality.
 
 \subsection{The Singularity Problem}
 
-The Penrose--Hawking singularity theorems \citep{HawkingPenrose1970} prove that singularities are inevitable under general relativity if the strong energy condition holds and certain global conditions are satisfied. However, Theorem~\ref{thm:singularity_avoidance} proves that singularities are absent in the ACM, and Corollary~\ref{cor:geodesic} establishes geodesic completeness through the bounce. The theorems do not apply for two reasons:
+Theorem~\ref{thm:singularity_avoidance} and Corollary~\ref{cor:geodesic} prove singularity avoidance and geodesic completeness. The Penrose--Hawking theorems \citep{HawkingPenrose1970} do not apply because LQC violates the strong energy condition at $\rho = \rhoc$.
 
-\begin{enumerate}[label=(\roman*)]
-    \item \textbf{Quantum gravity effects:} LQC introduces corrections to the Friedmann equation (Eq.~\eqref{eq:lqc_friedmann}) that effectively violate the strong energy condition at Planck density ($\dot{H} > 0$ at $\rho = \rhoc$, see Eq.~\eqref{eq:lqc_raychaudhuri}), circumventing the theorems' premises.
-    \item \textbf{Higher-dimensional effects:} The braneworld modifications (the $\rho^2/2\lambda$ term in Eq.~\eqref{eq:friedmann1}) alter the energy conditions as seen from the 4D perspective, and the unified equation (Proposition~\ref{prop:unified_friedmann}) shows that the braneworld enhancement actually accelerates the approach to the bounce.
-\end{enumerate}
+\subsection{Entropy and Measure Problems}
 
-\subsection{The Entropy Problem}
-
-As discussed in Section~\ref{sec:cycle_growth}, the total entropy increases with each cycle, consistent with the second law of thermodynamics. The entropy \textit{density} is diluted by the dark energy expansion phase, resetting the initial conditions for structure formation. This resolution was first identified by \citet{SteinhardtTurok2002Science} and applies directly to the ACM.
-
-\subsection{The Measure Problem}
-
-In inflationary cosmology, the measure problem asks how to compute probabilities in an eternally inflating multiverse. The ACM does not suffer from this problem because:
-\begin{enumerate}[label=(\roman*)]
-    \item There is no eternal inflation: each cycle ends in contraction.
-    \item There is no multiverse of causally disconnected regions: there is only one pair $(\calU, \calA)$.
-    \item Each observer sees the same cosmic history (up to CPT conjugation), so probabilities are well-defined.
-\end{enumerate}
+Total entropy increases each cycle (Theorem~\ref{thm:cycle_growth}), consistent with the second law; entropy \textit{density} resets via dark energy dilution \citep{SteinhardtTurok2002Science}. The inflationary measure problem is absent: there is no eternal inflation, no multiverse---only one pair $(\calU, \calA)$.
 
 \subsection{Falsifiability}
 
-The ACM makes concrete, falsifiable predictions (Section~\ref{sec:observational}):
-\begin{itemize}
-    \item $r < 0.001$ (tensor-to-scalar ratio).
-    \item Oscillatory features in $\mathcal{P}(k)$ with a specific $k_{\text{ripple}}$.
-    \item A specific SGWB spectrum from the bounce.
-    \item CPT-correlated anomalies in the CMB.
-\end{itemize}
-Any one of these predictions, if contradicted by observation, would falsify or significantly constrain the ACM. This places the model firmly within the domain of testable science.
+The ACM predicts: $r < 0.001$; oscillatory $\mathcal{P}(k)$ with specific $k_{\text{ripple}}$; a bounce-generated SGWB. Any of these, if contradicted, would falsify the model.
 
 
 % ============================================================
@@ -1067,29 +801,13 @@ Any one of these predictions, if contradicted by observation, would falsify or s
 \section{Discussion}
 \label{sec:discussion}
 
-The Antiparallel Cyclic Model synthesizes ideas from several well-established frameworks in modern theoretical physics into a unified cosmological picture. The key novel contributions are:
+The ACM resolves several outstanding puzzles without inflation:
 
-\begin{enumerate}[label=(\arabic*)]
-    \item \textbf{The antiparallel pairing.} While the CPT-symmetric universe of \citet{BoyleTurok2018} posits a single CPT boundary at the Big Bang, the ACM embeds this structure in a fully cyclic framework where the CPT conjugation is dynamic and repeating.
-
-    \item \textbf{The dark matter spark.} The identification of dark matter self-interactions as the energy source for seeding new cycles is, to our knowledge, novel. It connects the microphysics of dark matter to the largest-scale dynamics of the universe.
-
-    \item \textbf{The spatial ripple prediction.} The oscillatory feature in the primordial power spectrum arising from differential contraction rates is a distinctive, testable signature that is absent in both standard inflation and previous cyclic models.
-
-    \item \textbf{The cycle growth theorem.} The formal proof (Theorem~\ref{thm:cycle_growth}) that cycles grow monotonically in entropy and duration, driven by the dark energy phase and dark matter spark, provides a quantitative framework for the qualitative intuition that ``the universe gets bigger each time.''
-
-    \item \textbf{The mathematical architecture.} The ACM is built deductively from five axioms (Section~\ref{sec:axioms}), from which four central theorems follow: singularity avoidance (Theorem~\ref{thm:singularity_avoidance}), ekpyrotic smoothing (Theorem~\ref{thm:ekpyrotic_smoothing}), the attractor property of the cyclic solution (Theorem~\ref{thm:attractor}), and cycle growth (Theorem~\ref{thm:cycle_growth}). The Weyl curvature reset (Lemma~\ref{lem:weyl_reset}) and geodesic completeness (Corollary~\ref{cor:geodesic}) follow as consequences.
-\end{enumerate}
-
-The model also naturally resolves several outstanding puzzles in cosmology:
-\begin{itemize}
-    \item \textbf{The cosmological constant problem:} In the ACM, dark energy is not a cosmological constant but a slowly-varying scalar field (quintessence), whose value is set by the interbrane potential rather than by vacuum energy. This avoids the infamous $10^{122}$ fine-tuning problem. The Swampland conjectures \citep{Obied2018} suggest that stable de Sitter vacua may be inconsistent with quantum gravity, favoring the quintessence interpretation required by the ACM.
-
-    \item \textbf{The flatness and horizon problems:} These are solved by the ekpyrotic contraction phase, which drives the universe toward flatness and homogeneity, rather than by inflation. \citet{TurokBoyle2024} have shown that CPT-symmetric boundary conditions maximize the gravitational entropy for flat, homogeneous, and isotropic cosmologies.
-
-    \item \textbf{The matter--antimatter asymmetry:} As in \citet{BoyleTurok2018}, the asymmetry is explained by the CPT boundary condition: our universe is matter-dominated because its CPT partner is antimatter-dominated.
-
-    \item \textbf{Dark matter identity:} The CPT boundary condition in the ACM, following \citet{BoyleTurok2018}, selects a specific dark matter candidate: a right-handed (sterile) neutrino of mass $m \sim 4.8 \times 10^8$ GeV, rendered stable by a $\mathbb{Z}_2$ subgroup of the CPT symmetry in the lepton sector. This is a concrete, testable prediction that connects the largest-scale cosmological structure to particle physics. Additionally, the model predicts that the lightest neutrino is exactly massless ($m_1 = 0$ in normal ordering) and that neutrinos are Majorana particles.
+\begin{itemize}[nosep]
+    \item \textbf{Cosmological constant:} Dark energy is quintessence (interbrane potential), avoiding the $10^{122}$ fine-tuning. Consistent with Swampland conjectures \citep{Obied2018}.
+    \item \textbf{Flatness/horizon:} Solved by ekpyrotic contraction \citep{TurokBoyle2024}, not inflation.
+    \item \textbf{Baryon asymmetry:} CPT boundary condition: $\calU$ is matter-dominated because $\calA$ is antimatter-dominated \citep{BoyleTurok2018}.
+    \item \textbf{Dark matter:} CPT symmetry selects a sterile neutrino ($m \sim 4.8 \times 10^8$\,GeV), predicts $m_1 = 0$ and Majorana neutrinos \citep{BoyleTurok2018}.
 \end{itemize}
 
 
@@ -1099,14 +817,10 @@ The model also naturally resolves several outstanding puzzles in cosmology:
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have presented the Antiparallel Cyclic Model (ACM), a cosmological framework in which the universe participates in an infinite sequence of cycles, alternating between two CPT-conjugate domains connected through an inter-universal bulk dimension. The model provides a physically motivated alternative to spontaneous creation, replacing the singular beginning of the standard Big Bang cosmology with a repeating bounce process grounded in the quantum geometry of Loop Quantum Cosmology and the brane dynamics of string/M-theory.
+The ACM replaces the singular Big Bang with a non-singular, cyclic bounce between CPT-conjugate domains, built axiomatically from a $(4+1)$-dimensional $\mathbb{Z}_2$-symmetric bulk. The central results---singularity avoidance, ekpyrotic smoothing, attractor dynamics, and cycle growth---follow deductively from five axioms. The model's distinctive prediction, an oscillatory ripple in $\mathcal{P}(k)$ with parameters fixed by the compactification geometry, will be tested by CMB-S4, LiteBIRD, LISA, and the Rubin Observatory.
 
-The ACM makes specific, testable predictions---a very small tensor-to-scalar ratio, oscillatory features in the primordial power spectrum, a characteristic stochastic gravitational wave background, and CPT-correlated CMB anomalies---that will be probed by the next generation of cosmological experiments, including CMB-S4, LiteBIRD, LISA, and the Vera C. Rubin Observatory.
-
-If confirmed, the ACM would fundamentally alter our understanding of cosmic origins. The universe would not be a one-time event but an eternal oscillation---a rhythmic exchange of energy between two conjugate domains, each Big Bang merely the latest pulse in a cosmic heartbeat that has no beginning and no end.
-
-\vspace{1cm}
-\noindent\textit{Note:} The core ideas of this model---the antiparallel dual-universe, the linking dimension, the dark matter spark, the spatial halt and ripple, and the exponential cycle growth---were originally conceived by the author in 2015. This paper develops those ideas with formal mathematical rigor and situates them within the landscape of modern theoretical physics.
+\vspace{0.5cm}
+\noindent\textit{Note:} The core ideas were originally conceived by the author in 2015. This paper develops them with formal mathematical rigor.
 
 
 % ============================================================
