@@ -169,53 +169,74 @@ We define the total cosmological manifold as:
 where $\calU$ is the observable universe, $\calA$ is the antiparallel universe, and $\calO$ is the origin---a codimension-1 surface in the bulk through which the two domains are joined. The full coordinate system on $\calM$ is:
 \begin{equation}
 \label{eq:coordinates}
-\{x^\mu\}_{\calM} = \{x, y, z, \xi_1, \ldots, \xi_n, \dimU, \bar{\xi}_n, \ldots, \bar{\xi}_1, \bar{z}, \bar{y}, \bar{x}\}
+\{x^A\}_{\calM} = \{x^0, x^1, x^2, x^3, \xi^1, \ldots, \xi^n, \dimU, \bar{\xi}^n, \ldots, \bar{\xi}^1, \bar{x}^3, \bar{x}^2, \bar{x}^1\}
 \end{equation}
-where:
-\begin{itemize}
-    \item $\{x, y, z\}$ are the three observed spatial dimensions of $\calU$.
-    \item $\{\xi_1, \ldots, \xi_n\}$ are $n$ additional spatial dimensions of $\calU$, compactified at scales below current observational limits. These may correspond to the compact dimensions of string/M-theory.
-    \item $\dimU$ is the \textit{inter-universal dimension}, a single spatial dimension connecting $\calU$ and $\calA$.
-    \item $\{\bar{\xi}_n, \ldots, \bar{\xi}_1, \bar{z}, \bar{y}, \bar{x}\}$ are the reflected dimensions of $\calA$.
-\end{itemize}
+where capital Latin indices $A, B, C, \ldots$ run over all dimensions of $\calM$, Greek indices $\mu, \nu, \ldots$ run over the $(3+1)$ observable dimensions of each brane, and $\dimU$ denotes the inter-universal coordinate.
 
-\subsection{CPT Conjugation}
-
-The antiparallel universe $\calA$ is related to $\calU$ by the combined operation of charge conjugation (C), parity inversion (P), and time reversal (T):
+The manifold $\calM$ carries a $(D+1)$-dimensional metric tensor $g_{AB}$ satisfying the bulk Einstein field equations:
 \begin{equation}
-\label{eq:CPT}
-\calA = \widehat{\text{CPT}}\,\calU
+\label{eq:bulk_einstein}
+G_{AB} + \Lambda_{\text{bulk}}\,g_{AB} = \kappa_{D+1}^2\,T_{AB}
 \end{equation}
-This identification is directly motivated by the CPT theorem of quantum field theory, which guarantees that any Lorentz-invariant local quantum field theory is invariant under the combined CPT operation. The proposal that the universe has a CPT-conjugate partner was formalized by \citet{BoyleTurok2018}, who showed that this identification:
+where $G_{AB} = R_{AB} - \tfrac{1}{2}R\,g_{AB}$ is the Einstein tensor constructed from the Ricci tensor $R_{AB} = R^C{}_{ACB}$, the Ricci scalar $R = g^{AB}R_{AB}$, and $\kappa_{D+1}^2 = 8\pi G_{D+1}$ is the $(D+1)$-dimensional gravitational coupling. For the minimal ACM with three large spatial dimensions and one bulk dimension, we work with $D = 4$ (a 5-dimensional bulk), and the Riemann curvature tensor is:
+\begin{equation}
+\label{eq:riemann}
+R^A{}_{BCD} = \partial_C\,\Gamma^A{}_{BD} - \partial_D\,\Gamma^A{}_{BC} + \Gamma^A{}_{CE}\,\Gamma^E{}_{BD} - \Gamma^A{}_{DE}\,\Gamma^E{}_{BC}
+\end{equation}
+with the Christoffel connection $\Gamma^A{}_{BC} = \tfrac{1}{2}g^{AD}(\partial_B g_{DC} + \partial_C g_{BD} - \partial_D g_{BC})$.
 
+\subsection{CPT Conjugation as an Isometry}
+
+The antiparallel universe $\calA$ is related to $\calU$ by a discrete isometry $\Theta: \calM \to \calM$ representing the combined CPT operation. We require that $\Theta$ is an involution ($\Theta^2 = \text{id}$) that preserves the metric:
+\begin{equation}
+\label{eq:CPT_isometry}
+\Theta^*g_{AB} = g_{AB}, \qquad \Theta^2 = \text{id}
+\end{equation}
+where $\Theta^*$ denotes the pullback. Under this isometry, the coordinate transformation acts as:
+\begin{equation}
+\label{eq:CPT_action}
+\Theta: \begin{cases}
+x^0 \mapsto -x^0 & \text{(time reversal T)} \\
+x^i \mapsto -x^i,\; \xi^j \mapsto -\xi^j & \text{(parity P)} \\
+\text{all charges} \mapsto \text{conjugate charges} & \text{(charge conjugation C)}
+\end{cases}
+\end{equation}
+so that the ``anti-dimensions'' of $\calA$ are the parity-reflected images of those in $\calU$---the rigorous formalization of ``dimensions that are opposite from ours.'' The CPT theorem of quantum field theory guarantees that any Lorentz-invariant local QFT is invariant under this combined operation.
+
+This identification, formalized by \citet{BoyleTurok2018}, has three immediate physical consequences:
 \begin{enumerate}[label=(\roman*)]
-    \item Naturally explains the observed matter--antimatter asymmetry (matter dominates in $\calU$; antimatter dominates in $\calA$).
-    \item Provides a dark matter candidate: a right-handed (sterile) neutrino that is stable due to the CPT boundary condition.
-    \item Resolves the strong CP problem without requiring an axion.
+    \item Matter dominates in $\calU$; antimatter dominates in $\calA$ (the baryon asymmetry is a boundary effect).
+    \item A right-handed (sterile) neutrino is rendered stable by a $\mathbb{Z}_2$ subgroup of the CPT symmetry, providing a dark matter candidate.
+    \item The strong CP problem is resolved without requiring an axion.
 \end{enumerate}
 
-In the ACM, parity inversion acts on the spatial dimensions as:
-\begin{equation}
-\label{eq:parity}
-P: (x, y, z, \xi_i) \mapsto (\bar{x}, \bar{y}, \bar{z}, \bar{\xi}_i) = (-x, -y, -z, -\xi_i)
-\end{equation}
-so that the ``anti-dimensions'' of $\calA$ are the parity-reflected images of those in $\calU$. This is the rigorous formalization of the original notion of ``dimensions that are opposite from ours.''
+The isometry condition Eq.~\eqref{eq:CPT_isometry} constrains the metric at the origin: the induced metric on $\calO$ must be $\Theta$-invariant, and the extrinsic curvature must transform appropriately (see Section~\ref{sec:junction}).
 
-\subsection{The Origin}
+\subsection{The Origin as a Fixed-Point Hypersurface}
 
-The origin $\calO$ is defined as the fixed-point locus of the CPT operation:
+The origin $\calO$ is defined as the fixed-point locus of $\Theta$:
 \begin{equation}
 \label{eq:origin}
-\calO = \{p \in \calM \mid \widehat{\text{CPT}}\,p = p\}
+\calO = \{p \in \calM \mid \Theta(p) = p\}
 \end{equation}
-In the coordinate system of Eq.~\eqref{eq:coordinates}, $\calO$ is the surface $\dimU = 0$, where the spatial coordinates of $\calU$ and $\calA$ coincide (both vanish under the combined parity inversion). The origin is the locus through which energy is transferred between domains during each bounce.
+This is a codimension-1 hypersurface at $\dimU = 0$. The unit normal to $\calO$ is:
+\begin{equation}
+\label{eq:normal}
+n_A = \frac{\partial_A \dimU}{\sqrt{g^{BC}\,\partial_B\dimU\;\partial_C\dimU}}
+\end{equation}
+and the \textbf{induced metric} (first fundamental form) on $\calO$ is obtained by projecting $g_{AB}$ along directions tangent to $\calO$:
+\begin{equation}
+\label{eq:induced_metric}
+h_{\mu\nu} = g_{AB}\,e^A{}_\mu\,e^B{}_\nu = g_{\mu\nu} - n_\mu\,n_\nu
+\end{equation}
+where $e^A{}_\mu = \partial x^A/\partial y^\mu$ are the tangent vectors to $\calO$ in coordinates $y^\mu$.
 
 \begin{definition}[Antiparallel Pair]
 A pair of cosmological domains $(\calU, \calA)$ is \textit{antiparallel} if:
 \begin{enumerate}[label=(\roman*)]
-    \item $\calA = \widehat{\text{CPT}}\,\calU$,
-    \item $\calU$ and $\calA$ are connected through a single bulk dimension $\dimU$,
-    \item The combined manifold $\calM = \calU \cup_{\calO} \calA$ admits a smooth (or distributional) metric.
+    \item There exists an involutive isometry $\Theta$ of $(\calM, g_{AB})$ such that $\Theta(\calU) = \calA$.
+    \item $\calU$ and $\calA$ are connected through a single bulk dimension $\dimU$, with $\calO = \text{Fix}(\Theta)$ a codimension-1 hypersurface.
+    \item The combined manifold $\calM = \calU \cup_{\calO} \calA$ admits a metric $g_{AB}$ satisfying Eq.~\eqref{eq:bulk_einstein} in the bulk and the Israel junction conditions (Eq.~\eqref{eq:israel}) at $\calO$.
 \end{enumerate}
 \end{definition}
 
@@ -241,34 +262,63 @@ We identify:
 \end{equation}
 where $r_c$ is the compactification radius of the orbifold $S^1/\mathbb{Z}_2$. The inter-universal dimension $\dimU$ of the ACM is thus the orbifold interval of the Randall--Sundrum model, generalized to incorporate CPT conjugation at the boundaries.
 
-\subsection{Warped Geometry and Energy Transfer}
+\subsection{Israel Junction Conditions at the Origin}
+\label{sec:junction}
 
-The exponential warp factor $e^{-2k|\dimU|}$ in Eq.~\eqref{eq:RS_metric} has a crucial physical consequence: energy scales are exponentially suppressed as a function of position along $\dimU$. This provides a natural mechanism for the hierarchy between the Planck scale and the electroweak scale in the RS-I model. In the ACM, the same warp factor governs the energy transfer between domains:
+The physics of energy transfer between $\calU$ and $\calA$ is governed by the \textbf{Israel junction conditions}, which relate the discontinuity in the extrinsic curvature across $\calO$ to the stress-energy localized on the hypersurface.
+
+The \textbf{extrinsic curvature} (second fundamental form) of $\calO$ embedded in $\calM$ is:
+\begin{equation}
+\label{eq:extrinsic}
+K_{\mu\nu} = -h^\alpha{}_\mu\,h^\beta{}_\nu\,\nabla_\alpha\,n_\beta = -\frac{1}{2}\,\mathcal{L}_n\,h_{\mu\nu}
+\end{equation}
+where $\nabla$ is the covariant derivative compatible with $g_{AB}$, $n^\alpha$ is the unit normal to $\calO$, and $\mathcal{L}_n$ denotes the Lie derivative along $n$. The extrinsic curvature measures how the hypersurface bends within the ambient spacetime.
+
+The Israel junction conditions then state:
+\begin{equation}
+\label{eq:israel}
+\boxed{\left[K_{\mu\nu}\right] - \left[K\right]\,h_{\mu\nu} = -\kappa_5^2\,S_{\mu\nu}}
+\end{equation}
+where $[K_{\mu\nu}] = K_{\mu\nu}^{(\calA)} - K_{\mu\nu}^{(\calU)}$ is the jump in extrinsic curvature across $\calO$, $K = h^{\mu\nu}K_{\mu\nu}$ is its trace, $\kappa_5^2 = 8\pi G_5$, and $S_{\mu\nu}$ is the surface stress-energy tensor on $\calO$.
+
+For a $\mathbb{Z}_2$-symmetric orbifold (as in the Randall--Sundrum construction), the junction conditions simplify. Writing $S_{\mu\nu} = -\lambda\,h_{\mu\nu} + \tau_{\mu\nu}$, where $\lambda$ is the brane tension and $\tau_{\mu\nu}$ is the matter stress-energy on the brane:
+\begin{equation}
+\label{eq:israel_Z2}
+K_{\mu\nu} = -\frac{\kappa_5^2}{2}\left(\tau_{\mu\nu} - \frac{1}{3}\,h_{\mu\nu}\,\tau\right) - \frac{\kappa_5^2\lambda}{6}\,h_{\mu\nu}
+\end{equation}
+where $\tau = h^{\mu\nu}\tau_{\mu\nu}$. This equation governs the energy transfer at the origin: the matter content on $\calO$ determines the extrinsic curvature, which in turn controls how the geometry of $\calU$ connects to that of $\calA$.
+
+\subsection{Warped Geometry and the Warp Factor}
+
+The exponential warp factor $e^{-2k|\dimU|}$ in Eq.~\eqref{eq:RS_metric} provides a natural mechanism for the hierarchy between energy scales. In tensor language, the 5D metric ansatz is:
+\begin{equation}
+\label{eq:5D_metric_tensor}
+g_{AB}\,dx^A\,dx^B = e^{-2\sigma(\dimU)}\,\tilde{g}_{\mu\nu}(x)\,dx^\mu\,dx^\nu + d\dimU^2
+\end{equation}
+where $\sigma(\dimU) = k|\dimU|$ and $\tilde{g}_{\mu\nu}$ is the 4D metric on each brane. The 5D Ricci tensor decomposes as:
+\begin{equation}
+R_{AB}^{(5)} = \begin{pmatrix} R_{\mu\nu}^{(4)} + e^{-2\sigma}\left(\sigma'' + 4\sigma'^2\right)\tilde{g}_{\mu\nu} & 0 \\ 0 & 4\sigma'' + 4\sigma'^2 \end{pmatrix}
+\end{equation}
+where primes denote $\partial/\partial\dimU$. The warping exponentially suppresses energy scales: a mass $m_0$ on the Planck brane appears as $m = m_0\,e^{-k\pi r_c}$ on the visible brane.
 
 \begin{proposition}[Warped Energy Transfer]
 \label{prop:energy_transfer}
-The energy density transferred from one domain to the other during a bounce is modulated by the warp factor:
+The stress-energy tensor transferred from $\calU$ to $\calA$ through $\calO$ during a bounce is modulated by the warp factor and constrained by the junction conditions:
 \begin{equation}
 \label{eq:energy_transfer}
-\rho_{\text{transferred}} = \rho_{\text{source}} \cdot e^{-2k\,\Delta\dimU} \cdot \mathcal{T}(\dimU)
+T_{\mu\nu}^{(\text{transfer})} = e^{-2k\,\Delta\dimU}\,T_{\mu\nu}^{(\text{source})} \cdot \mathcal{T}(\dimU)
 \end{equation}
-where $\Delta\dimU$ is the proper distance traversed through the bulk and $\mathcal{T}(\dimU)$ is a transmission coefficient determined by the junction conditions at $\calO$.
+where $\mathcal{T}(\dimU)$ is a transmission coefficient determined by Eq.~\eqref{eq:israel}.
 \end{proposition}
 
 \subsection{Connection to Horava--Witten Theory}
 
-The ACM's dimensional structure is naturally embedded in the Horava--Witten compactification of M-theory \citep{HoravaWitten1996}. In this framework:
-\begin{itemize}
-    \item The 11-dimensional M-theory spacetime is compactified on a Calabi--Yau threefold $\times\, S^1/\mathbb{Z}_2$.
-    \item The orbifold $S^1/\mathbb{Z}_2$ has two fixed points, each carrying an $E_8$ gauge theory.
-    \item The modulus field $\phi$ parametrizing the size of the orbifold interval is identified with the interbrane distance.
-\end{itemize}
-In the effective 5D theory \citep{Lukas1998}, the action takes the form:
+The ACM's dimensional structure is naturally embedded in the Horava--Witten compactification of M-theory \citep{HoravaWitten1996}. The effective 5D theory \citep{Lukas1998} has the action:
 \begin{equation}
 \label{eq:5D_action}
-S = \int d^5x\,\sqrt{-g_5}\left[\frac{M_5^3}{2}\,R_5 - \frac{1}{2}(\partial\phi)^2 - V(\phi)\right] + S_{\text{brane}}^{(\calU)} + S_{\text{brane}}^{(\calA)}
+S = \int_{\calM} d^5x\,\sqrt{-g}\left[\frac{M_5^3}{2}\,R - \frac{1}{2}\,g^{AB}\,\partial_A\phi\,\partial_B\phi - V(\phi)\right] + \sum_{i=\calU,\calA}\int_{\Sigma_i} d^4x\,\sqrt{-h}\,\mathcal{L}_i
 \end{equation}
-where $M_5$ is the 5D Planck mass, $R_5$ is the 5D Ricci scalar, $V(\phi)$ is the interbrane potential, and $S_{\text{brane}}^{(\calU,\calA)}$ are the brane actions for the two domains.
+where $R = g^{AB}R_{AB}$ is the 5D Ricci scalar, $h = \det(h_{\mu\nu})$ is the determinant of the induced metric on each brane $\Sigma_i$, and $\mathcal{L}_i$ encodes the brane-localized matter and tension. Variation of this action with respect to $g^{AB}$ yields the bulk field equations Eq.~\eqref{eq:bulk_einstein}; variation with respect to the embedding yields the junction conditions Eq.~\eqref{eq:israel}.
 
 
 % ============================================================
@@ -277,40 +327,125 @@ where $M_5$ is the 5D Planck mass, $R_5$ is the 5D Ricci scalar, $V(\phi)$ is th
 \section{Mathematical Framework}
 \label{sec:mathematical_framework}
 
-\subsection{Modified Friedmann Equations}
+\subsection{Deriving the Brane Friedmann Equations from the Bulk Geometry}
+\label{sec:SMS}
 
-The cosmological evolution of each domain is governed by the Friedmann equations, modified to include the effects of the bulk coupling. For the domain $\calU$ with scale factor $a(t)$, Hubble parameter $H = \dot{a}/a$, and total energy density $\rho = \rho_m + \rho_r + \rho_\phi + \rho_\Lambda$:
+The cosmological evolution on each brane is not postulated but \textit{derived} from the 5D Einstein equations via the Gauss--Codazzi decomposition and the bulk Weyl tensor. This derivation, due to Shiromizu, Maeda, and Sasaki (2000), is the tensorial heart of the ACM.
+
+\subsubsection{The Gauss--Codazzi Equations}
+
+The Gauss equation relates the intrinsic curvature of the brane to the bulk curvature and the extrinsic curvature:
+\begin{equation}
+\label{eq:gauss}
+R^{(4)}_{\mu\nu\alpha\beta} = R^{(5)}_{ABCD}\,e^A{}_\mu\,e^B{}_\nu\,e^C{}_\alpha\,e^D{}_\beta + K_{\mu\alpha}\,K_{\nu\beta} - K_{\mu\beta}\,K_{\nu\alpha}
+\end{equation}
+where $R^{(4)}_{\mu\nu\alpha\beta}$ is the 4D Riemann tensor on the brane, $R^{(5)}_{ABCD}$ is the 5D Riemann tensor, and the $K_{\mu\nu}$ terms encode the bending of the brane.
+
+The Codazzi equation constrains the divergence of the extrinsic curvature:
+\begin{equation}
+\label{eq:codazzi}
+D_\nu K^{\nu}{}_{\mu} - D_\mu K = R^{(5)}_{AB}\,n^A\,e^B{}_\mu
+\end{equation}
+where $D_\mu$ is the covariant derivative on the brane compatible with $h_{\mu\nu}$.
+
+\subsubsection{The Effective 4D Einstein Equations (Shiromizu--Maeda--Sasaki)}
+
+Contracting the Gauss equation~\eqref{eq:gauss} and using the junction conditions~\eqref{eq:israel_Z2} to eliminate the extrinsic curvature in favor of the brane matter content, one obtains the \textit{effective 4D Einstein equations on the brane}:
+\begin{equation}
+\label{eq:SMS}
+\boxed{G_{\mu\nu} = -\Lambda_4\,g_{\mu\nu} + 8\pi G_4\,T_{\mu\nu} + \kappa_5^4\,\Pi_{\mu\nu} - E_{\mu\nu}}
+\end{equation}
+where $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}R\,g_{\mu\nu}$ is the 4D Einstein tensor, and the terms on the right are:
+
+\begin{enumerate}[label=(\roman*)]
+    \item The \textbf{effective 4D cosmological constant}, determined by the bulk cosmological constant and brane tension:
+    \begin{equation}
+    \Lambda_4 = \frac{\kappa_5^2}{2}\left(\Lambda_5 + \frac{\kappa_5^2\lambda^2}{6}\right)
+    \end{equation}
+
+    \item The \textbf{standard matter term} with the 4D Newton constant:
+    \begin{equation}
+    G_4 = \frac{\kappa_5^4\lambda}{48\pi}
+    \end{equation}
+
+    \item The \textbf{quadratic stress-energy tensor} $\Pi_{\mu\nu}$, arising from the $K^2$ terms in the Gauss equation:
+    \begin{equation}
+    \label{eq:Pi}
+    \Pi_{\mu\nu} = -\frac{1}{4}\,T_{\mu\alpha}\,T^{\alpha}{}_{\nu} + \frac{1}{12}\,T\,T_{\mu\nu} + \frac{1}{8}\,g_{\mu\nu}\,T_{\alpha\beta}\,T^{\alpha\beta} - \frac{1}{24}\,g_{\mu\nu}\,T^2
+    \end{equation}
+    where $T = g^{\mu\nu}T_{\mu\nu}$. This is the tensorial origin of the $\rho^2$ correction in braneworld cosmology.
+
+    \item The \textbf{electric part of the bulk Weyl tensor}, projected onto the brane:
+    \begin{equation}
+    \label{eq:weyl_projection}
+    E_{\mu\nu} = C^{(5)}_{ABCD}\,n^A\,e^B{}_\mu\,n^C\,e^D{}_\nu
+    \end{equation}
+    This tensor is traceless ($E^\mu{}_\mu = 0$), symmetric, and encodes the nonlocal influence of the bulk gravitational field on the brane. In the ACM, $E_{\mu\nu}$ carries gravitational information from the antiparallel domain $\calA$.
+\end{enumerate}
+
+\subsubsection{Projection to FRW Cosmology}
+
+For a homogeneous, isotropic brane with metric $ds^2_{(4)} = -dt^2 + a^2(t)\,\gamma_{ij}\,dx^i\,dx^j$ and a perfect-fluid stress-energy $T_{\mu\nu} = (\rho + p)\,u_\mu\,u_\nu + p\,g_{\mu\nu}$, the $(0,0)$ component of Eq.~\eqref{eq:SMS} yields the \textbf{modified Friedmann equation}:
 
 \begin{equation}
 \label{eq:friedmann1}
-H^2 = \frac{8\pi G}{3}\rho - \frac{k}{a^2} + \frac{\Lambda}{3} + \frac{\rho^2}{2\lambda} - \frac{\mu}{a^4}
+H^2 = \frac{8\pi G}{3}\rho - \frac{k}{a^2} + \frac{\Lambda_4}{3} + \frac{\kappa_5^4}{36}\rho^2 + \frac{\mu}{a^4}
 \end{equation}
 
+where:
+\begin{itemize}
+    \item $\kappa_5^4\rho^2/36 = \rho^2/(2\lambda)$ is the \textbf{quadratic density correction} from $\Pi_{\mu\nu}$. It dominates at high energies ($\rho \gg \lambda$) near the bounce.
+    \item $\mu/a^4$ is the \textbf{dark radiation term} from $E_{\mu\nu}$, scaling as radiation. In the ACM, this term encodes the gravitational state of $\calA$---it is the channel through which the antiparallel domain's geometry influences $\calU$.
+\end{itemize}
+
+The trace and traceless parts of the spatial components of Eq.~\eqref{eq:SMS} give the generalized Raychaudhuri equation:
 \begin{equation}
 \label{eq:friedmann2}
-\frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\left(\rho + 3p\right) + \frac{\Lambda}{3} - \frac{\rho(\rho + 3p)}{2\lambda}
+\frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\left(\rho + 3p\right) + \frac{\Lambda_4}{3} - \frac{\kappa_5^4}{36}\rho(\rho + 3p) - \frac{\kappa_5^4}{18}\rho\,p
 \end{equation}
 
-Here, the standard terms are augmented by:
-\begin{itemize}
-    \item The \textbf{quadratic density term} $\rho^2/2\lambda$, where $\lambda$ is the brane tension. This term arises from the Gauss--Codazzi projection of the 5D Einstein equations onto the brane and is characteristic of braneworld cosmologies. It dominates at high energies ($\rho \gg \lambda$) and is negligible at low energies.
-    \item The \textbf{dark radiation term} $\mu/a^4$, which encodes the influence of the bulk Weyl tensor on the brane dynamics. This term represents energy exchange with the bulk and, in the ACM, carries information about the state of the antiparallel domain $\calA$.
-\end{itemize}
+Every term in these equations is \textit{derived} from the bulk tensor $G_{AB}$, the junction conditions, and the Weyl projection---not postulated.
+
+\subsection{The Weyl Curvature Tensor and Gravitational Entropy}
+\label{sec:weyl}
+
+The Weyl tensor plays a dual role in the ACM: it mediates inter-domain communication via $E_{\mu\nu}$, and it encodes the gravitational entropy. The 5D Riemann tensor decomposes as:
+\begin{equation}
+\label{eq:riemann_decomp}
+R^{(5)}_{ABCD} = C^{(5)}_{ABCD} + \frac{2}{3}\left(g_{A[C}\,R^{(5)}_{D]B} - g_{B[C}\,R^{(5)}_{D]A}\right) - \frac{R^{(5)}}{6}\,g_{A[C}\,g_{D]B}
+\end{equation}
+where $C^{(5)}_{ABCD}$ is the Weyl tensor---the traceless part of the Riemann tensor, encoding the ``free'' gravitational field (tidal forces, gravitational waves) that is not locally determined by matter.
+
+In standard cosmology, the \textbf{Weyl curvature hypothesis} (Penrose, 1979) states that at the Big Bang, $C_{abcd} \to 0$, corresponding to low gravitational entropy. As structure forms, $C_{abcd}$ grows, reaching its maximum inside black holes. In the ACM, the Weyl curvature is naturally reset at each bounce: the ekpyrotic contraction drives the universe toward homogeneity ($C_{abcd} \to 0$) before the bounce, satisfying the Weyl curvature hypothesis \textit{dynamically} rather than as an \textit{ad hoc} boundary condition.
+
+This connection is quantified by the Bel--Robinson tensor, a symmetric, traceless tensor constructed from the Weyl tensor that serves as a gravitational analogue of the electromagnetic stress-energy:
+\begin{equation}
+\label{eq:bel_robinson}
+T^{(\text{grav})}_{\mu\nu\alpha\beta} = C_{\mu\rho\alpha\sigma}\,C_\nu{}^\rho{}_\beta{}^\sigma + {}^*C_{\mu\rho\alpha\sigma}\,{}^*C_\nu{}^\rho{}_\beta{}^\sigma
+\end{equation}
+where ${}^*C$ is the dual Weyl tensor. The ``gravitational energy density'' measured by an observer with 4-velocity $u^\mu$ is $\rho_{\text{grav}} \propto T^{(\text{grav})}_{\mu\nu\alpha\beta}\,u^\mu u^\nu u^\alpha u^\beta$. In the ACM, $\rho_{\text{grav}} \to 0$ at the bounce, ensuring low initial gravitational entropy for each cycle.
 
 \subsection{Scalar Field Dynamics and the Interbrane Potential}
 
-The dynamics of the inter-universal dimension are captured by the modulus field $\phi$, which parametrizes the distance between $\calU$ and $\calA$ along $\dimU$:
+The interbrane distance is parametrized by a scalar field (modulus) $\phi$, defined covariantly as:
 \begin{equation}
 \label{eq:phi_distance}
-\phi \propto \int_{\calU}^{\calA} d\dimU\,\sqrt{g_{\dimU\dimU}}
+\phi = M_5^{3/2}\int_{\calU}^{\calA} \sqrt{g_{\dimU\dimU}}\;d\dimU
 \end{equation}
 
-The modulus evolves according to the Klein--Gordon equation in the FRW background:
+The stress-energy tensor of $\phi$ is:
+\begin{equation}
+\label{eq:phi_stress}
+T_{\mu\nu}^{(\phi)} = \nabla_\mu\phi\,\nabla_\nu\phi - g_{\mu\nu}\left(\frac{1}{2}\,g^{\alpha\beta}\nabla_\alpha\phi\,\nabla_\beta\phi + V(\phi)\right)
+\end{equation}
+which yields the energy density $\rho_\phi = \frac{1}{2}\dot{\phi}^2 + V(\phi)$ and pressure $p_\phi = \frac{1}{2}\dot{\phi}^2 - V(\phi)$ in the FRW background. The covariant equation of motion follows from $\nabla^\mu T_{\mu\nu}^{(\phi)} = 0$:
 \begin{equation}
 \label{eq:kg}
-\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0
+\Box\,\phi - V'(\phi) = 0 \qquad\Longleftrightarrow\qquad g^{\mu\nu}\nabla_\mu\nabla_\nu\phi - \frac{dV}{d\phi} = 0
 \end{equation}
-where $V(\phi)$ is the interbrane potential. Following the ekpyrotic paradigm \citep{Khoury2001}, we adopt a potential with the following features:
+which in the FRW background reduces to $\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$.
+
+Following the ekpyrotic paradigm \citep{Khoury2001}, we adopt a potential with the following features:
 
 \begin{equation}
 \label{eq:potential}
@@ -331,30 +466,39 @@ During the ekpyrotic phase, $|V(\phi)| \gg \dot{\phi}^2/2$ is negative, so the k
 
 \subsection{Bounce Dynamics from Loop Quantum Cosmology}
 
-The classical Friedmann equations predict a singularity when $a \to 0$: the energy density $\rho \to \infty$, and the curvature invariants diverge. The Penrose--Hawking singularity theorems \citep{HawkingPenrose1970} prove that this is generic under classical general relativity, provided the strong energy condition holds.
+The classical Einstein equations $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ predict a singularity when $a \to 0$: the Kretschner scalar $K = R_{\mu\nu\alpha\beta}R^{\mu\nu\alpha\beta} \to \infty$, and all timelike geodesics terminate. The Penrose--Hawking singularity theorems \citep{HawkingPenrose1970} prove this is generic, given the strong energy condition $R_{\mu\nu}\,u^\mu u^\nu \geq 0$ for all timelike $u^\mu$.
 
-However, Loop Quantum Cosmology (LQC) replaces the classical singularity with a quantum bounce \citep{Bojowald2001, Ashtekar2006}. The key modification is to the Friedmann equation itself:
+However, Loop Quantum Cosmology (LQC) replaces the classical singularity with a quantum bounce \citep{Bojowald2001, Ashtekar2006}. The key insight is that quantum geometry---specifically, the discrete spectrum of the area operator with minimum eigenvalue $\Delta = 4\sqrt{3}\,\pi\gamma\,\lpl^2$ (where $\gamma \approx 0.2375$ is the Barbero--Immirzi parameter)---modifies the gravitational sector of the Einstein equations. The effective Einstein equations in LQC take the form:
+\begin{equation}
+\label{eq:lqc_einstein}
+G_{\mu\nu} = 8\pi G\,T_{\mu\nu}^{\text{eff}}
+\end{equation}
+where the effective stress-energy tensor incorporates quantum geometry corrections:
+\begin{equation}
+\label{eq:T_eff}
+T_{\mu\nu}^{\text{eff}} = T_{\mu\nu} - \frac{\rho}{\rhoc}\,T_{\mu\nu} + \calO\left(\frac{\rho^2}{\rhoc^2}\right)\text{ (higher-order holonomy corrections)}
+\end{equation}
 
+Projecting to FRW symmetry, this yields the \textbf{modified Friedmann equation}:
 \begin{equation}
 \label{eq:lqc_friedmann}
 \boxed{H^2 = \frac{8\pi G}{3}\rho\left(1 - \frac{\rho}{\rhoc}\right)}
 \end{equation}
 
-where $\rhoc \approx 0.41\,\rpl$ is the critical density at which the bounce occurs, with $\rpl = c^5/(\hbar G^2) \approx 5.16 \times 10^{96}\,\text{kg/m}^3$ the Planck density. This equation has remarkable properties:
-
+where $\rhoc \approx 0.41\,\rpl \approx 2.1 \times 10^{96}\,\text{kg/m}^3$. The properties are:
 \begin{enumerate}[label=(\roman*)]
-    \item When $\rho \ll \rhoc$, the classical Friedmann equation $H^2 = 8\pi G\rho/3$ is recovered.
-    \item When $\rho = \rhoc$, we have $H = 0$: this is the bounce. The scale factor reaches its minimum $\amin > 0$ but never vanishes.
-    \item For $\rho > \rhoc$, $H^2$ would be negative, which is unphysical---the density is bounded above by $\rhoc$. This is the singularity resolution.
+    \item $\rho \ll \rhoc$: recovers classical GR ($G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$).
+    \item $\rho = \rhoc$: $H = 0$---the bounce. The scale factor reaches $\amin > 0$.
+    \item $\rho > \rhoc$: $H^2 < 0$ is forbidden---the density is bounded, resolving the singularity.
 \end{enumerate}
 
-The modified Raychaudhuri equation in LQC becomes:
+The modified Raychaudhuri equation (from the trace of $\nabla^\mu G_{\mu\nu} = 0$):
 \begin{equation}
 \label{eq:lqc_raychaudhuri}
 \dot{H} = -4\pi G(\rho + p)\left(1 - \frac{2\rho}{\rhoc}\right)
 \end{equation}
 
-At the bounce ($\rho = \rhoc$), $\dot{H} = 4\pi G(\rho + p) > 0$, confirming that $H$ transitions from negative (contraction) to positive (expansion). The null energy condition $\rho + p \geq 0$ is effectively \textit{violated} by the quantum geometry correction, even though the matter itself satisfies all classical energy conditions.
+At the bounce, $\dot{H} = +4\pi G(\rho + p) > 0$: the Raychaudhuri equation---which classically guarantees geodesic focusing ($\dot{H} < 0$ when $\rho + p > 0$)---\textit{reverses sign}. The quantum geometry correction in $T_{\mu\nu}^{\text{eff}}$ effectively violates the strong energy condition, evading the Penrose--Hawking theorems without requiring exotic matter.
 
 In the ACM, the LQC bounce provides the concrete physical mechanism for energy transfer through the origin $\calO$:
 
