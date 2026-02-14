@@ -1,0 +1,24 @@
+## LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.fot
+*.cb
+*.cb2
+*.lb
+*.run.xml
+*.bcf
+*-blx.bib
+
+## Output (rebuild from source)
+*.pdf
